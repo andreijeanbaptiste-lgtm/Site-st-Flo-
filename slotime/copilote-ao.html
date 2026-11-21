@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copilote AO en vidéo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* 1280×720 stage scaled to fit. Palette and type from ao-copilot-kappa.vercel.app (Inter, green #0F6B52). */
+:root {
+  --g: #0F6B52; --g-d: #0A4C3A; --g-dd: #06301F; --g-l: #7FD1B2; --g-t: #E3F1EB; --g-tt: #F0F7F3;
+  --ink: #13201C; --muted: #5C6B66; --muted-2: #93A19C; --line: #E1E7E4; --bg: #F6F8F7; --white: #FFFFFF;
+  --amber: #B7791F; --amber-t: #FDF3E1; --red: #B42318; --red-t: #FDECEA;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html, body { background: #0C1512; color: var(--bg); margin: 0; }
+body { font-family: var(--font); padding: 28px 16px 40px; }
+main { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; }
+.head h1 { margin: 0; font-size: clamp(20px, 3vw, 26px); font-weight: 700; letter-spacing: -0.02em; }
+.head h1 em { font-style: normal; color: var(--g-l); }
+.head p, .note { margin: 0; color: #93A19C; font-size: 13px; }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: var(--bg); }
+.stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); }
+.layer { position: absolute; inset: 0; }
+.controls { display: flex; align-items: center; gap: 12px; }
+.controls button { font: 600 14px var(--font); color: var(--bg); background: #17302A; border: 1px solid #2A4A40; border-radius: 999px; height: 38px; padding: 0 16px; cursor: pointer; }
+.controls input { flex: 1; min-width: 0; accent-color: var(--g-l); }
+.controls .time { font-size: 13px; color: #93A19C; font-variant-numeric: tabular-nums; }
+
+/* brand */
+.logo { font-weight: 700; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+.logo b { color: var(--g); font-weight: 700; }
+.mark { display: inline-grid; place-items: center; background: var(--g); color: #fff; border-radius: 22%; font-weight: 800; letter-spacing: -0.04em; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--g); }
+#bgGreen { background: radial-gradient(70% 90% at 30% 20%, #15805F 0%, var(--g) 35%, var(--g-dd) 100%); clip-path: circle(0px at 640px 360px); }
+.grid-bg { background-image: linear-gradient(rgba(15,107,82,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(15,107,82,.06) 1px, transparent 1px); background-size: 40px 40px; }
+
+/* 1 · problem */
+#s1 { display: flex; align-items: center; padding: 0 96px; gap: 60px; }
+#s1 .txt { width: 560px; }
+#s1 h2 { margin: 18px 0 0; font-size: 58px; line-height: 1.04; font-weight: 700; letter-spacing: -0.035em; }
+#s1 h2 em { font-style: normal; color: var(--g); }
+#s1 p { margin: 22px 0 0; font-size: 21px; color: var(--muted); line-height: 1.45; }
+.pile { position: relative; width: 420px; height: 470px; }
+.doc { position: absolute; width: 250px; height: 320px; border-radius: 12px; background: #fff; border: 1px solid var(--line); box-shadow: 0 20px 40px -24px rgba(19,32,28,.35); padding: 22px; box-sizing: border-box; }
+.doc h4 { margin: 0 0 4px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.doc small { font-size: 12px; color: var(--muted); }
+.doc i { display: block; height: 7px; border-radius: 4px; background: #E9EEEC; margin-top: 12px; }
+.doc .pg { position: absolute; right: 16px; bottom: 14px; font-size: 12px; font-weight: 600; color: var(--muted-2); }
+.clock { position: absolute; right: -6px; top: -14px; z-index: 9; background: var(--ink); color: #fff; border-radius: 16px; padding: 12px 18px; display: flex; align-items: center; gap: 10px; font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; box-shadow: 0 20px 40px -18px rgba(0,0,0,.5); }
+.clock svg { width: 26px; height: 26px; }
+.clock span { font-size: 13px; font-weight: 500; color: #B9C6C1; display: block; }
+
+/* 2 · logo */
+#s2 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; color: #fff; }
+#s2 .row { display: flex; align-items: center; gap: 28px; }
+#s2 .mark { width: 120px; height: 120px; font-size: 54px; background: #fff; color: var(--g); box-shadow: 0 30px 60px -20px rgba(0,0,0,.4); }
+#s2 .logo { font-size: 92px; color: #fff; }
+#s2 .logo b { color: var(--g-l); }
+#s2 p { margin: 0; font-size: 26px; font-weight: 500; color: #D3EDE2; letter-spacing: -0.01em; }
+#s2 .eyebrow { color: var(--g-l); }
+
+/* 3-6 · product */
+.side { position: absolute; left: 80px; top: 0; bottom: 0; width: 420px; display: flex; flex-direction: column; justify-content: center; }
+.side .num { font-size: 15px; font-weight: 700; color: var(--g); letter-spacing: .08em; }
+.side h3 { margin: 12px 0 0; font-size: 42px; line-height: 1.06; font-weight: 700; letter-spacing: -0.035em; }
+.side h3 em { font-style: normal; color: var(--g); }
+.side p { margin: 18px 0 0; font-size: 19px; line-height: 1.5; color: var(--muted); }
+.dots { position: absolute; left: 80px; bottom: 56px; display: flex; gap: 8px; }
+.dots i { width: 34px; height: 5px; border-radius: 3px; background: #D5DED9; position: relative; overflow: hidden; }
+.dots i b { position: absolute; inset: 0; background: var(--g); transform-origin: 0 50%; transform: scaleX(0); }
+
+#win { position: absolute; left: 560px; top: 70px; width: 640px; height: 580px; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: 0 40px 90px -40px rgba(19,32,28,.45), 0 2px 6px rgba(19,32,28,.05); overflow: hidden; }
+.bar { height: 48px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 14px; padding: 0 18px; }
+.bar .tl { display: flex; gap: 6px; } .bar .tl i { width: 10px; height: 10px; border-radius: 50%; background: #E1E7E4; }
+.bar .logo { font-size: 15px; }
+.bar .tabs { margin-left: auto; display: flex; gap: 4px; }
+.bar .tabs span { font-size: 12px; font-weight: 600; color: var(--muted); padding: 6px 10px; border-radius: 8px; }
+.bar .tabs span.on { background: var(--g-t); color: var(--g); }
+.pane { position: absolute; left: 0; right: 0; top: 49px; bottom: 0; padding: 22px 24px; box-sizing: border-box; }
+.pane h5 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.pane .sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip { font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 6px 12px; border: 1px solid var(--line); color: var(--muted); background: #fff; }
+.chip.on { background: var(--g); border-color: var(--g); color: #fff; }
+
+/* veille */
+.aos { position: relative; margin-top: 16px; height: 362px; }
+.ao { position: absolute; left: 0; right: 0; height: 66px; border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; box-sizing: border-box; display: flex; gap: 14px; align-items: center; background: #fff; }
+.ao .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--g-tt); color: var(--g); display: grid; place-items: center; flex: none; }
+.ao .ic svg { width: 22px; height: 22px; }
+.ao .t { flex: 1; min-width: 0; }
+.ao .t b { display: block; font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ao .t span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+.ao .sc { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: var(--g-t); color: var(--g); white-space: nowrap; }
+.ao.out { opacity: .45; } .ao.out .ic { background: #F1F3F2; color: var(--muted-2); } .ao.out .sc { background: #F1F3F2; color: var(--muted-2); }
+.counter { position: absolute; right: 24px; top: 24px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.counter b { color: var(--g); font-variant-numeric: tabular-nums; }
+
+/* DCE */
+.dce { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.card { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fff; }
+.card small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 10px; }
+.crit { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-top: 8px; }
+.meter { height: 8px; border-radius: 4px; background: #EDF1EF; margin-top: 6px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--g); border-radius: 4px; transform-origin: 0 50%; }
+.li { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 8px; }
+.li i { width: 18px; height: 18px; border-radius: 6px; background: var(--g-t); color: var(--g); display: grid; place-items: center; flex: none; font-style: normal; font-size: 11px; font-weight: 800; }
+.li i.w { background: var(--amber-t); color: var(--amber); }
+.reco { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; border-radius: 14px; padding: 14px 16px; background: var(--g); color: #fff; }
+.reco .ck { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--g); display: grid; place-items: center; flex: none; }
+.reco b { font-size: 16px; display: block; }
+.reco span { font-size: 12.5px; color: #CDEBDF; }
+.timer { position: absolute; right: 24px; top: 22px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--g); background: var(--g-t); border-radius: 999px; padding: 6px 11px; font-variant-numeric: tabular-nums; }
+.timer svg { width: 14px; height: 14px; }
+
+/* mémoire */
+.memo { display: grid; grid-template-columns: 170px 1fr; gap: 14px; margin-top: 14px; height: 380px; }
+.src { display: flex; flex-direction: column; gap: 8px; }
+.src small { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); }
+.src .s { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; background: #fff; }
+.src .s i { width: 8px; height: 8px; border-radius: 50%; background: var(--g); flex: none; }
+.paper { position: relative; border: 1px solid var(--line); border-radius: 12px; background: #FCFDFC; padding: 16px 18px; overflow: hidden; }
+.paper .sec { margin-bottom: 13px; }
+.paper .sec b { display: block; font-size: 13.5px; font-weight: 700; }
+.paper .sec i { display: block; height: 6px; border-radius: 3px; background: #E3EAE7; margin-top: 7px; transform-origin: 0 50%; }
+.paper .sec i.h { background: #BFE0D2; }
+.export { position: absolute; right: 24px; top: 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #fff; background: #2B579A; border-radius: 10px; padding: 8px 12px; }
+.export i { font-style: normal; font-weight: 800; background: #fff; color: #2B579A; border-radius: 4px; width: 18px; height: 18px; display: grid; place-items: center; font-size: 11px; }
+.flyer { position: absolute; z-index: 5; font-size: 12px; font-weight: 600; color: var(--g); background: var(--g-t); border-radius: 999px; padding: 5px 10px; white-space: nowrap; visibility: hidden; }
+
+/* checklist */
+.ck-list { margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+.ckr { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: 14px; font-weight: 600; background: #fff; }
+.ckr .box { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid #C9D3CF; display: grid; place-items: center; flex: none; position: relative; }
+.ckr .box svg { width: 14px; height: 14px; color: #fff; position: relative; z-index: 1; }
+.ckr .box b { position: absolute; inset: -1.5px; border-radius: 7px; background: var(--g); transform: scale(0); }
+.ckr span { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--muted-2); }
+.alert { margin-top: 14px; display: flex; gap: 12px; align-items: center; border-radius: 14px; padding: 13px 16px; background: var(--amber-t); border: 1px solid #F3D9A8; }
+.alert .ai { width: 36px; height: 36px; border-radius: 10px; background: var(--amber); color: #fff; display: grid; place-items: center; flex: none; }
+.alert .ai svg { width: 20px; height: 20px; }
+.alert b { display: block; font-size: 14px; }
+.alert span { font-size: 12.5px; color: #7A5A1E; }
+
+/* outro */
+#s7 { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; }
+#s7 .row { display: flex; align-items: center; gap: 18px; }
+#s7 .mark { width: 64px; height: 64px; font-size: 29px; background: #fff; color: var(--g); }
+#s7 .logo { font-size: 46px; color: #fff; } #s7 .logo b { color: var(--g-l); }
+#s7 h2 { margin: 34px 0 0; font-size: 50px; line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; max-width: 1160px; }
+#s7 h2 em { font-style: normal; color: var(--g-l); }
+#s7 .cta { margin-top: 38px; display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--g); font-size: 21px; font-weight: 600; border-radius: 12px; padding: 16px 26px; }
+#s7 .url { margin-top: 18px; font-size: 17px; color: #CDEBDF; font-weight: 500; }
+#s7 .disc { position: absolute; bottom: 34px; left: 0; right: 0; font-size: 13px; color: #9CCBB8; }
+
+#cursor { position: absolute; z-index: 20; width: 26px; height: 26px; visibility: hidden; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <h1>Copilote AO <em>en vidéo</em></h1>
+    <p>Motion de présentation · 16:9 · 34 s</p>
+  </div>
+
+  <div class="frame" id="frame">
+    <div class="stage" id="stage" role="img" aria-label="Animation de présentation de Copilote AO : la veille BOAMP filtrée, le DCE résumé en deux minutes avec une recommandation, le premier jet du mémoire technique exporté en Word, puis la checklist des pièces et l'alerte d'expiration d'une attestation.">
+      <div class="layer grid-bg"></div>
+
+      <!-- 1 · Le problème -->
+      <div class="layer" id="s1">
+        <div class="txt">
+          <div class="eyebrow">Marchés publics · BTP et services</div>
+          <h2 id="s1h">Un appel d'offres,<br>c'est souvent <em>vos soirées</em>.</h2>
+          <p id="s1p">RC, CCTP, CCAP, BPU… des dizaines de pages à lire avant même de savoir s'il faut y aller.</p>
+        </div>
+        <div class="pile">
+          <div class="clock" id="clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><div id="clockT">22:47</div><span>encore au bureau</span></div></div>
+          <div class="doc" style="left:150px;top:120px;transform:rotate(7deg)"><h4>BPU</h4><small>Bordereau des prix</small><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><div class="pg">12 p.</div></div>
+          <div class="doc" style="left:110px;top:90px;transform:rotate(3deg)"><h4>CCAP</h4><small>Clauses administratives</small><i></i><i style="width:70%"></i><i></i><i></i><i style="width:50%"></i><div class="pg">28 p.</div></div>
+          <div class="doc" style="left:60px;top:60px;transform:rotate(-3deg)"><h4>CCTP</h4><small>Clauses techniques</small><i></i><i></i><i style="width:75%"></i><i></i><i style="width:65%"></i><div class="pg">64 p.</div></div>
+          <div class="doc" style="left:20px;top:30px;transform:rotate(-8deg)"><h4>RC</h4><small>Règlement de consultation</small><i></i><i style="width:85%"></i><i></i><i style="width:55%"></i><i></i><div class="pg">18 p.</div></div>
+        </div>
+      </div>
+
+      <!-- fond vert -->
+      <div class="layer" id="bgGreen"></div>
+
+      <!-- 2 · Logo -->
+      <div class="layer" id="s2">
+        <div class="row"><span class="mark" id="mk2">AO</span><span class="logo" id="lg2">Copilote <b>AO</b></span></div>
+        <p id="s2p">Votre copilote pour répondre aux appels d'offres.</p>
+      </div>
+
+      <!-- 3-6 · produit -->
+      <div class="layer" id="prod">
+        <div class="side" id="sd1"><div class="num">01 · LA VEILLE</div><h3>La veille <em>trie pour vous</em>.</h3><p>Chaque jour, les avis du BOAMP sont filtrés selon votre métier et vos départements.</p></div>
+        <div class="side" id="sd2"><div class="num">02 · LE DCE</div><h3>Le DCE résumé<br><em>en 2 minutes</em>.</h3><p>Critères, pièces exigées, visite, pénalités : l'essentiel, avec une recommandation y aller ou non.</p></div>
+        <div class="side" id="sd3"><div class="num">03 · LE MÉMOIRE</div><h3>Un mémoire technique <em>déjà rédigé</em>.</h3><p>Un premier jet calqué sur le plan imposé, nourri de vos références, de votre équipe et de votre matériel.</p></div>
+        <div class="side" id="sd4"><div class="num">04 · LE DÉPÔT</div><h3>Rien d'oublié <em>au dépôt</em>.</h3><p>La checklist des pièces générée depuis le DCE, et une alerte avant qu'une attestation n'expire.</p></div>
+        <div class="dots"><i><b id="d1"></b></i><i><b id="d2"></b></i><i><b id="d3"></b></i><i><b id="d4"></b></i></div>
+
+        <div id="win">
+          <div class="bar"><div class="tl"><i></i><i></i><i></i></div><span class="logo">Copilote <b>AO</b></span>
+            <div class="tabs"><span id="tb1">Veille</span><span id="tb2">Analyse DCE</span><span id="tb3">Mémoire</span><span id="tb4">Dépôt</span></div></div>
+
+          <div class="pane" id="p1">
+            <h5>Avis du jour</h5><div class="sub">Source : BOAMP · mis à jour ce matin</div>
+            <div class="counter"><b id="cnt">148</b> avis → <b id="cnt2">148</b> pour vous</div>
+            <div class="chips"><span class="chip" id="f1">Plomberie · CVC</span><span class="chip" id="f2">Corse-du-Sud</span><span class="chip" id="f3">Haute-Corse</span><span class="chip">&lt; 500 k€</span></div>
+            <div class="aos">
+              <div class="ao" id="a1" style="top:0"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div class="t"><b>Rénovation des sanitaires du groupe scolaire</b><span>Commune · Corse-du-Sud · date limite 12/12</span></div><span class="sc">Pertinent</span></div>
+              <div class="ao out" id="a2" style="top:74px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><div class="t"><b>Fourniture de mobilier de bureau</b><span>Département · Bouches-du-Rhône</span></div><span class="sc">Hors métier</span></div>
+              <div class="ao" id="a3" style="top:148px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M8 9h8l-1 12H9L8 9z"/></svg></div><div class="t"><b>Remplacement de la chaufferie de la mairie</b><span>Commune · Haute-Corse · date limite 05/01</span></div><span class="sc">Pertinent</span></div>
+              <div class="ao out" id="a4" style="top:222px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4"/></svg></div><div class="t"><b>Prestations de nettoyage des locaux</b><span>Région · Var</span></div><span class="sc">Hors zone</span></div>
+              <div class="ao" id="a5" style="top:296px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10H4z"/></svg></div><div class="t"><b>Mise aux normes CVC du gymnase</b><span>Communauté de communes · Corse-du-Sud</span></div><span class="sc">Pertinent</span></div>
+            </div>
+          </div>
+
+          <div class="pane" id="p2">
+            <h5>Remplacement de la chaufferie de la mairie</h5><div class="sub">DCE analysé · RC, CCTP, CCAP, BPU</div>
+            <div class="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg><span id="tmr">0:00</span></div>
+            <div class="dce">
+              <div class="card"><small>Critères et pondérations</small>
+                <div class="crit"><span>Valeur technique</span><span>60 %</span></div><div class="meter"><i id="m1" style="width:60%"></i></div>
+                <div class="crit"><span>Prix</span><span>40 %</span></div><div class="meter"><i id="m2" style="width:40%"></i></div></div>
+              <div class="card"><small>Pièces exigées</small>
+                <div class="li"><i>✓</i>DC1, DC2 et Kbis</div><div class="li"><i>✓</i>Mémoire technique</div><div class="li"><i>✓</i>BPU complété</div></div>
+              <div class="card"><small>Visite</small><div class="li"><i class="w">!</i>Visite obligatoire le 18/12</div></div>
+              <div class="card"><small>Pénalités</small><div class="li"><i class="w">!</i>Retard : 1/1000e par jour</div></div>
+              <div class="reco" id="reco"><div class="ck"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div><div><b>Recommandation : y aller</b><span>Dans votre métier, votre zone et vos capacités.</span></div></div>
+            </div>
+          </div>
+
+          <div class="pane" id="p3">
+            <h5>Mémoire technique</h5><div class="sub">Premier jet · plan imposé par le RC</div>
+            <div class="export" id="exp"><i>W</i>Exporter en Word</div>
+            <div class="memo">
+              <div class="src"><small>Vos données</small>
+                <div class="s" id="r1"><i></i>Références</div><div class="s" id="r2"><i></i>Équipe</div><div class="s" id="r3"><i></i>Matériel</div><div class="s" id="r4"><i></i>Certifications</div></div>
+              <div class="paper" id="paper">
+                <div class="sec"><b>1. Présentation de l'entreprise</b><i style="width:96%"></i><i style="width:88%"></i><i class="h" style="width:62%"></i></div>
+                <div class="sec"><b>2. Moyens humains</b><i style="width:92%"></i><i class="h" style="width:78%"></i></div>
+                <div class="sec"><b>3. Moyens matériels</b><i style="width:90%"></i><i class="h" style="width:70%"></i></div>
+                <div class="sec"><b>4. Méthodologie et planning</b><i style="width:95%"></i><i style="width:84%"></i><i style="width:58%"></i></div>
+                <div class="sec"><b>5. Références similaires</b><i class="h" style="width:88%"></i><i style="width:64%"></i></div>
+              </div>
+            </div>
+            <span class="flyer" id="fl1">12 chantiers similaires</span>
+            <span class="flyer" id="fl2">8 techniciens qualifiés</span>
+            <span class="flyer" id="fl3">Nacelle, outillage CVC</span>
+          </div>
+
+          <div class="pane" id="p4">
+            <h5>Pièces à déposer</h5><div class="sub">Générée depuis le DCE · 5 pièces</div>
+            <div class="ck-list">
+              <div class="ckr"><div class="box"><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>DC1 · Lettre de candidature<span>PDF signé</span></div>
+              <div class="ckr"><div class="box"><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>DC2 · Déclaration du candidat<span>PDF signé</span></div>
+              <div class="ckr"><div class="box"><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>Mémoire technique<span>Word</span></div>
+              <div class="ckr"><div class="box"><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>BPU complété<span>Excel</span></div>
+              <div class="ckr"><div class="box"><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>Attestation d'assurance décennale<span>À jour</span></div>
+            </div>
+            <div class="alert" id="alert"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></div><div><b>Attestation URSSAF : expire dans 12 jours</b><span>Pensez à la renouveler avant le dépôt.</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#13201C" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+
+      <!-- 7 · Outro -->
+      <div class="layer" id="s7">
+        <div class="row"><span class="mark">AO</span><span class="logo">Copilote <b>AO</b></span></div>
+        <h2>Répondez à <em>trois fois plus</em> d'appels d'offres,<br>sans y passer vos soirées.</h2>
+        <div class="cta">Essayer avec mon prochain AO <span aria-hidden="true">→</span></div>
+        <div class="url">ao-copilot-kappa.vercel.app</div>
+        <div class="disc">Copilote AO prépare vos dossiers ; vous restez responsable de leur contenu, du prix et du dépôt.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="play" type="button">❚❚ Pause</button>
+    <button id="restart" type="button">↺ Rejouer</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position dans la vidéo">
+    <span class="time" id="time">0:00</span>
+  </div>
+  <p class="note">Textes et couleurs repris de ao-copilot-kappa.vercel.app. Les marchés, dates et chiffres affichés dans l'interface sont des exemples.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  const stage = document.getElementById('stage'), frame = document.getElementById('frame');
+  const fit = () => { stage.style.transform = 'scale(' + frame.clientWidth / 1280 + ')'; };
+  fit(); new ResizeObserver(fit).observe(frame);
+  const $ = id => document.getElementById(id);
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+
+  ready.then(function () {
+    fit();
+    const at0 = el => { const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = s.width / 1280; return { x: (r.left - s.left) / k + r.width / k / 2, y: (r.top - s.top) / k + r.height / k / 2, l: (r.left - s.left) / k, t: (r.top - s.top) / k }; };
+    const P = {}; ['f1','f2','f3','exp','r1','r2','r3','p3'].forEach(id => P[id] = at0($(id)));
+    document.querySelectorAll('#paper .sec').forEach((e, i) => P['sec' + i] = at0(e));
+    const tl = gsap.timeline({ repeat: window.__render ? 0 : -1, repeatDelay: 0.6, paused: true, defaults: { ease: 'power3.out', duration: 0.7 } });
+    gsap.set('#prod, #s2, #s7, .pane, .side', { autoAlpha: 0 });
+    gsap.set('.flyer', { autoAlpha: 0 });
+
+    // win-relative → stage coords
+    const W = { x: 560, y: 84 };
+    const at = el => { const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = s.width / 1280; return { x: (r.left - s.left) / k + r.width / k / 2, y: (r.top - s.top) / k + r.height / k / 2 }; };
+    const tap = (el, t) => { const p = P[el.id]; tl.to('#cursor', { left: p.x - 4, top: p.y - 2, duration: 0.6, ease: 'power2.inOut' }, t - 0.6).to(el, { scale: 0.94, duration: 0.1, yoyo: true, repeat: 1 }, t); };
+
+    // 1 · problème (0 → 4.6)
+    tl.from('#s1 .eyebrow', { y: 16, autoAlpha: 0 }, 0.1)
+      .from('#s1h', { y: 30, autoAlpha: 0, duration: 0.8 }, 0.25)
+      .from('#s1p', { y: 20, autoAlpha: 0 }, 0.7)
+      .from('.doc', { y: -500, rotation: '+=20', autoAlpha: 0, stagger: 0.14, duration: 0.8, ease: 'back.out(1.1)' }, 0.3)
+      .from('#clock', { scale: 0.4, autoAlpha: 0, duration: 0.6, ease: 'back.out(2)' }, 1.5);
+    const clk = { m: 22 * 60 + 47 };
+    tl.to(clk, { m: 23 * 60 + 58, duration: 2.2, ease: 'power1.in', onUpdate: () => { const m = Math.round(clk.m); $('clockT').textContent = String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); } }, 1.9);
+
+    // 2 · logo (4.4 → 7.6)
+    tl.to('#bgGreen', { clipPath: 'circle(1500px at 640px 360px)', duration: 1.0, ease: 'power3.inOut' }, 4.3)
+      .to('#s1', { autoAlpha: 0, duration: 0.3 }, 4.9)
+      .set('#s2', { autoAlpha: 1 }, 5.0)
+      .from('#mk2', { scale: 0, rotation: -30, duration: 0.8, ease: 'back.out(1.8)' }, 5.0)
+      .from('#lg2', { x: -40, autoAlpha: 0, duration: 0.7 }, 5.3)
+      .from('#s2p', { y: 20, autoAlpha: 0 }, 5.8)
+      .to('#s2', { y: -30, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 7.3)
+      .to('#bgGreen', { clipPath: 'circle(0px at 880px 360px)', duration: 0.9, ease: 'power3.inOut' }, 7.5);
+
+    // produit
+    tl.set('#prod', { autoAlpha: 1 }, 7.9)
+      .from('#win', { y: 80, autoAlpha: 0, scale: 0.94, duration: 1.0, ease: 'expo.out' }, 8.0)
+      .from('.dots', { autoAlpha: 0 }, 8.2);
+    const step = (n, t0, t1) => {
+      tl.to('#sd' + n, { autoAlpha: 1, duration: 0.01 }, t0)
+        .from('#sd' + n + ' > *', { y: 26, autoAlpha: 0, stagger: 0.1 }, t0)
+        .to('#p' + n, { autoAlpha: 1, duration: 0.4 }, t0 + 0.1)
+        .set('#tb' + n, { className: 'on' }, t0)
+        .fromTo('#d' + n, { scaleX: 0 }, { scaleX: 1, duration: t1 - t0, ease: 'none' }, t0);
+      if (t1 < 30) tl.to('#sd' + n, { autoAlpha: 0, y: -16, duration: 0.35, ease: 'power2.in' }, t1 - 0.35)
+        .to('#p' + n, { autoAlpha: 0, duration: 0.3 }, t1 - 0.3)
+        .set('#tb' + n, { className: '' }, t1);
+    };
+
+    // 01 · veille (8.2 → 13.6)
+    step(1, 8.2, 13.6);
+    tl.from('#p1 .ao', { y: 20, autoAlpha: 0, stagger: 0.08, duration: 0.5 }, 8.6)
+      .set('#cursor', { visibility: 'visible', left: 1150, top: 640 }, 9.0);
+    tap($('f1'), 9.8); tl.set('#f1', { className: 'chip on' }, 9.9);
+    tap($('f2'), 10.5); tl.set('#f2', { className: 'chip on' }, 10.6);
+    tap($('f3'), 11.1); tl.set('#f3', { className: 'chip on' }, 11.2);
+    const cn = { v: 148 };
+    tl.to(cn, { v: 3, duration: 1.4, ease: 'power2.out', onUpdate: () => { $('cnt2').textContent = Math.round(cn.v); } }, 10.0)
+      .to('#a2, #a4', { x: 60, autoAlpha: 0, duration: 0.45, ease: 'power2.in' }, 11.4)
+      .to('#a3', { top: 74, duration: 0.6, ease: 'power3.inOut' }, 11.8)
+      .to('#a5', { top: 148, duration: 0.6, ease: 'power3.inOut' }, 11.9)
+      .to('#cursor', { left: 1000, top: 345, duration: 0.6, ease: 'power2.inOut' }, 12.4)
+      .to('#a3', { boxShadow: '0 0 0 3px rgba(15,107,82,.25)', borderColor: '#0F6B52', duration: 0.25 }, 12.95)
+      .to('#a3', { scale: 0.97, duration: 0.1, yoyo: true, repeat: 1 }, 13.0)
+      .to('#cursor', { autoAlpha: 0, duration: 0.3 }, 13.3);
+
+    // 02 · DCE (13.6 → 19.2)
+    step(2, 13.6, 19.2);
+    tl.from('#p2 .card', { y: 24, autoAlpha: 0, stagger: 0.12, duration: 0.55 }, 14.0)
+      .from('#m1, #m2', { scaleX: 0, duration: 0.9, stagger: 0.15, ease: 'power2.out' }, 14.4)
+      .from('#p2 .li', { x: -12, autoAlpha: 0, stagger: 0.08, duration: 0.4 }, 14.6)
+      .from('#reco', { y: 20, scale: 0.92, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.8)' }, 16.4)
+      .to('#reco', { scale: 1.03, duration: 0.2, yoyo: true, repeat: 1 }, 17.1);
+    const tm = { s: 0 };
+    tl.to(tm, { s: 118, duration: 2.6, ease: 'power1.out', onUpdate: () => { const s = Math.round(tm.s); $('tmr').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); } }, 13.9);
+
+    // 03 · mémoire (19.2 → 25.0)
+    step(3, 19.2, 25.0);
+    tl.from('#p3 .s', { x: -16, autoAlpha: 0, stagger: 0.08, duration: 0.45 }, 19.6)
+      .from('#paper .sec b', { autoAlpha: 0, duration: 0.3, stagger: 0.35 }, 19.9)
+      .from('#paper .sec i', { scaleX: 0, duration: 0.45, stagger: 0.1, ease: 'power2.out' }, 20.0);
+    [['#fl1', 'r1', 0], ['#fl2', 'r2', 2], ['#fl3', 'r3', 4]].forEach(([f, r, sec], k) => {
+      const t = 20.4 + k * 0.85;
+      const src = $(r), a = P[r], d = P['sec' + [4, 1, 2][k]], pw = P.p3;
+      tl.fromTo(f, { left: a.l - pw.l + 20, top: a.t - pw.t + 6, autoAlpha: 0, scale: 0.8 },
+        { autoAlpha: 1, scale: 1, duration: 0.25, immediateRender: false }, t)
+        .to(f, { left: d.l - pw.l + 140, top: d.t - pw.t + 14, duration: 0.6, ease: 'power2.inOut' }, t + 0.25)
+        .to(f, { autoAlpha: 0, scale: 0.7, duration: 0.25 }, t + 0.95)
+        .to(src, { borderColor: '#0F6B52', backgroundColor: '#F0F7F3', duration: 0.2 }, t);
+    });
+    tl.set('#cursor', { visibility: 'visible', autoAlpha: 1, left: 1060, top: 520 }, 23.0);
+    tap($('exp'), 23.9);
+    tl.to('#exp', { backgroundColor: '#1E7A46', duration: 0.2 }, 24.0)
+      .to('#cursor', { autoAlpha: 0, duration: 0.3 }, 24.4);
+
+    // 04 · dépôt (25.0 → 30.4)
+    step(4, 25.0, 30.4);
+    tl.from('#p4 .ckr', { y: 16, autoAlpha: 0, stagger: 0.08, duration: 0.45 }, 25.3);
+    document.querySelectorAll('#p4 .box b').forEach((b, i) => {
+      tl.to(b, { scale: 1, duration: 0.3, ease: 'back.out(2)' }, 26.0 + i * 0.32)
+        .to(b.parentNode, { borderColor: '#0F6B52', duration: 0.1 }, 26.0 + i * 0.32);
+    });
+    tl.from('#alert', { y: 24, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.8)' }, 28.0)
+      .to('#alert', { x: 6, duration: 0.07, yoyo: true, repeat: 5, ease: 'none' }, 28.6);
+
+    // 7 · outro (30.4 → 35)
+    tl.to('#win', { y: 60, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 30.1)
+      .to('#sd4, .dots', { autoAlpha: 0, duration: 0.4 }, 30.1)
+      .to('#bgGreen', { clipPath: 'circle(1500px at 640px 360px)', duration: 1.0, ease: 'power3.inOut' }, 30.4)
+      .set('#s7', { autoAlpha: 1 }, 31.0)
+      .from('#s7 .row', { y: -20, autoAlpha: 0 }, 31.0)
+      .from('#s7 h2', { y: 30, autoAlpha: 0, duration: 0.8 }, 31.3)
+      .from('#s7 .cta', { scale: 0.8, autoAlpha: 0, duration: 0.6, ease: 'back.out(2)' }, 31.9)
+      .from('#s7 .url, #s7 .disc', { y: 12, autoAlpha: 0, stagger: 0.12 }, 32.2)
+      .to({}, { duration: 0.01 }, 35);
+
+    window.__tl = tl; window.__ready = true;
+    if (window.__render) return;
+
+    const play = $('play'), scrub = $('scrub'), time = $('time'), total = tl.duration();
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const setBtn = p => { play.textContent = p ? '▶ Lecture' : '❚❚ Pause'; };
+    tl.eventCallback('onUpdate', () => { scrub.value = Math.round(tl.progress() * 1000); time.textContent = fmt(tl.time()) + ' / ' + fmt(total); });
+    play.addEventListener('click', () => { tl.paused(!tl.paused()); setBtn(tl.paused()); });
+    $('restart').addEventListener('click', () => { tl.restart(); setBtn(false); });
+    scrub.addEventListener('input', () => tl.progress(scrub.value / 1000));
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { tl.pause(32.8); setBtn(true); } else tl.play(0);
+  });
+})();
+</script>
+</body>
+</html>
