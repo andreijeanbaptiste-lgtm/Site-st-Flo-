@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Flyer TableDirect</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout : flyer A5 recto-verso, même système que le flyer Slotime (papier crème, encre noire, Inter + Instrument Serif italique). */
+:root { --paper: #f3ecdf; --ink: #111111; --sub: #4a4741; --rule: #d9cfbd; --card: #ebe2d2; --em: #10b981; }
+@page { size: 148mm 210mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #ccc; }
+body { font-family: "Inter", Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 148mm; height: 210mm; overflow: hidden; background: var(--paper); page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.pad { padding: 34px 34px 0; }
+.ser { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+/* en-tête */
+.head { display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 8px; font: 800 17px "Inter"; letter-spacing: -0.04em; }
+.brand svg { width: 22px; height: 22px; display: block; }
+.htag { font: 500 7.6px "Inter"; color: var(--sub); }
+.htag.caps { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #6e6a62; font-size: 6.6px; }
+.eb { font: 700 6.4px "Inter"; letter-spacing: .16em; text-transform: uppercase; }
+
+/* recto : hero */
+.hero { display: grid; grid-template-columns: 1fr 172px; gap: 20px; margin-top: 38px; align-items: start; }
+h1 { font: 800 35px/0.98 "Inter"; letter-spacing: -0.055em; margin-top: 9px; }
+h1 .ser { font-size: 39px; letter-spacing: -0.02em; }
+.lead { margin-top: 16px; font: 400 9.6px/1.55 "Inter"; color: #2a2824; max-width: 280px; }
+.live { position: relative; margin-top: 4px; background: var(--ink); color: #fff; border-radius: 16px; padding: 12px 10px 10px; box-shadow: 7px 7px 0 var(--card); transform: rotate(2deg); }
+.live .lh { display: flex; justify-content: space-between; align-items: center; font: 700 7.4px "Inter"; padding: 0 3px 8px; }
+.live .lh span { font-weight: 500; color: #a8a49c; display: flex; align-items: center; gap: 4px; }
+.live .lh i { width: 5px; height: 5px; border-radius: 50%; background: var(--em); }
+.ord { display: grid; grid-template-columns: 22px 1fr auto; gap: 7px; align-items: center; background: #1f1f1e; border-radius: 9px; padding: 7px 7px; margin-bottom: 5px; }
+.ord .tn { height: 22px; border-radius: 6px; background: #fff; color: var(--ink); display: grid; place-items: center; font: 800 10px "Inter"; }
+.ord b { display: block; font: 700 8.4px "Inter"; letter-spacing: -0.02em; }
+.ord small { display: block; font: 400 6.2px "Inter"; color: #a8a49c; margin-top: 1px; }
+.pill { font: 700 5.6px "Inter"; padding: 3px 5px; border-radius: 99px; background: #fff; color: var(--ink); white-space: nowrap; }
+.pill.cook { background: #3a3936; color: #fff; }
+.ca { margin-top: 7px; background: var(--paper); color: var(--ink); border-radius: 9px; padding: 9px 10px; display: flex; justify-content: space-between; align-items: baseline; }
+.ca span { font: 500 6.6px "Inter"; color: var(--sub); }
+.ca b { font: 800 14px "Inter"; letter-spacing: -0.03em; white-space: nowrap; }
+
+/* recto : fonctionnalités */
+.sh { display: flex; justify-content: space-between; align-items: baseline; margin-top: 52px; padding-bottom: 9px; border-bottom: 1.4px solid var(--ink); }
+.sh h2 { font: 800 19px "Inter"; letter-spacing: -0.045em; }
+.sh h2 .ser { font-size: 22px; }
+.sh small { font: 500 7px "Inter"; color: var(--sub); }
+.feats { display: grid; grid-template-columns: repeat(3, 1fr); }
+.f { padding: 20px 12px 22px 0; border-bottom: 1px solid var(--rule); }
+.f:not(:nth-child(3n+1)) { padding-left: 12px; border-left: 1px solid var(--rule); }
+.fi { width: 27px; height: 27px; border: 1.2px solid var(--ink); border-radius: 8px; display: grid; place-items: center; margin-bottom: 11px; }
+.fi svg { width: 13px; height: 13px; }
+.f b { display: block; font: 700 9.8px "Inter"; letter-spacing: -0.02em; margin-bottom: 4px; }
+.f p { font: 400 7.5px/1.5 "Inter"; color: #2a2824; }
+
+/* bandeaux noirs */
+.band { margin-top: auto; background: var(--ink); color: #fff; }
+.band1 { display: flex; justify-content: space-between; align-items: center; padding: 20px 34px; }
+.checks { display: flex; gap: 14px; font: 500 7.6px "Inter"; }
+.checks span { display: flex; align-items: center; gap: 5px; }
+.ck { width: 11px; height: 11px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
+.ck svg { width: 7px; height: 7px; }
+.next { text-align: right; font: 400 6.6px "Inter"; color: #c9c4ba; }
+.next b { display: block; font: 700 7.8px "Inter"; color: #fff; margin-top: 1px; }
+
+/* verso */
+h3 { font: 800 31px/1 "Inter"; letter-spacing: -0.055em; margin-top: 8px; }
+h3 .ser { font-size: 35px; }
+.sub { margin-top: 9px; font: 400 8.6px/1.5 "Inter"; color: #2a2824; max-width: 330px; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 26px; align-items: stretch; }
+.plan { position: relative; border: 1.2px solid var(--ink); border-radius: 13px; padding: 14px 11px 12px; background: var(--paper); display: flex; flex-direction: column; }
+.plan.dark { background: var(--ink); color: #fff; }
+.badge { position: absolute; top: -7px; left: 11px; font: 700 5.4px "Inter"; letter-spacing: .14em; padding: 3px 6px; border-radius: 99px; background: var(--ink); color: #fff; border: 1px solid var(--paper); }
+.plan.dark .badge { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+.plan h4 { font: 800 12px "Inter"; letter-spacing: -0.03em; }
+.plan .pd { font: 400 6.4px/1.4 "Inter"; color: var(--sub); margin-top: 2px; min-height: 18px; }
+.plan.dark .pd, .plan.dark .ttc { color: #b9b4aa; }
+.price { margin-top: 8px; display: flex; align-items: flex-end; gap: 3px; }
+.price b { font: 800 26px/0.9 "Inter"; letter-spacing: -0.05em; }
+.price em { font: 800 13px "Inter"; font-style: normal; letter-spacing: -0.03em; }
+.price small { font: 600 5.6px/1.15 "Inter"; margin-left: 2px; padding-bottom: 1px; }
+.ttc { font: 400 6px "Inter"; color: var(--sub); margin-top: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.plan.dark .ttc { border-color: #3a3936; }
+.plan ul { list-style: none; margin-top: 8px; display: grid; gap: 5px; }
+.plan li { display: grid; grid-template-columns: 9px 1fr; gap: 5px; font: 400 6.6px/1.35 "Inter"; }
+.plan li.strong { font-weight: 700; }
+.plan li.off { color: var(--sub); }
+.plan.dark li.off { color: #b9b4aa; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; margin-top: 0.5px; }
+.dot svg { width: 6px; height: 6px; }
+.plan.dark .dot { background: #fff; }
+.dot.o { background: transparent; border: 1px solid currentColor; }
+.fine { margin-top: 14px; font: 400 6.2px/1.55 "Inter"; color: var(--sub); }
+.fine b { color: var(--ink); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.chips span { font: 600 7px "Inter"; padding: 5px 9px; border: 1.2px solid var(--ink); border-radius: 99px; }
+.band2 { display: flex; justify-content: space-between; align-items: center; padding: 24px 34px 26px; }
+.band2 h5 { font: 800 22px/1 "Inter"; letter-spacing: -0.05em; }
+.band2 h5 .ser { display: block; font-size: 25px; margin-top: 1px; }
+.cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 11px; background: var(--paper); color: var(--ink); font: 700 9px "Inter"; padding: 7px 10px; border-radius: 7px; }
+.right { text-align: right; display: grid; justify-items: end; gap: 6px; }
+.store { display: inline-flex; align-items: center; gap: 6px; background: #000; color: #fff; border: 1px solid #8a867e; border-radius: 7px; padding: 5px 9px 5px 7px; text-align: left; }
+.store small { display: block; font: 500 5.4px "Inter"; }
+.store b { display: block; font: 600 10px/1.05 "Inter"; letter-spacing: -0.02em; }
+.right p { font: 400 6.2px/1.5 "Inter"; color: #c9c4ba; }
+.right .url { font: 700 9px "Inter"; color: #fff; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 7px; }
+.step { background: var(--card); border-radius: 11px; padding: 11px 11px 12px; }
+.step i { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); color: #fff; font: 800 8px "Inter"; font-style: normal; }
+.step b { display: block; font: 700 8.6px "Inter"; letter-spacing: -0.02em; margin: 7px 0 3px; }
+.step p { font: 400 6.6px/1.5 "Inter"; color: #2a2824; }
+</style>
+</head>
+<body>
+
+<!-- ===================== RECTO ===================== -->
+<section class="page">
+  <div class="pad">
+    <div class="head">
+      <div class="brand"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#111111"/><rect x="17" y="26" width="66" height="15" rx="7.5" fill="#ffffff"/><rect x="43.5" y="26" width="13" height="50" rx="6.5" fill="#ffffff"/><rect x="35" y="72" width="30" height="7" rx="3.5" fill="#ffffff"/><circle cx="79" cy="20" r="9.5" fill="#10b981" stroke="#111111" stroke-width="5"/></svg>TableDirect</div>
+      <div class="htag">Commande QR &amp; caisse pour restaurants</div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <div class="eb">La caisse et la commande QR de votre restaurant</div>
+        <h1>Le service restaurant, <span class="ser">sans</span> attente.</h1>
+        <p class="lead">Vos clients scannent le QR de leur table, commandent et payent depuis leur téléphone. Les tickets partent en cuisine et au bar, et l'argent arrive directement sur votre compte.</p>
+      </div>
+      <div class="live">
+        <div class="lh">Commandes<span><i></i>En direct</span></div>
+        <div class="ord"><div class="tn">6</div><div><b>29,00 €</b><small>3 articles · 1 min</small></div><span class="pill">Payé QR</span></div>
+        <div class="ord"><div class="tn">2</div><div><b>105,00 €</b><small>5 articles · 4 min</small></div><span class="pill cook">Cuisine</span></div>
+        <div class="ord"><div class="tn">7</div><div><b>55,00 €</b><small>3 articles · 9 min</small></div><span class="pill cook">Cuisine</span></div>
+        <div class="ca"><span>CA du jour</span><b>1 284,00 €</b></div>
+      </div>
+    </div>
+
+    <div class="sh"><h2>Tout votre restaurant, <span class="ser">au même endroit</span></h2><small>6 outils, 1 application</small></div>
+    <div class="feats">
+      <div class="f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><b>Commande QR</b><p>Le client scanne, commande et paie depuis son téléphone. Aucune app, aucune inscription.</p></div>
+      <div class="f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><b>Paiement intégré</b><p>Apple Pay, Google Pay et carte via Stripe, encaissés directement sur votre compte bancaire.</p></div>
+      <div class="f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><b>Caisse NF525</b><p>Encaissement multi-méthodes, note ouverte, split bill, tiroir-caisse et rapport Z automatique.</p></div>
+      <div class="f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><circle cx="17" cy="17" r="3"/><rect x="4" y="14" width="6" height="6" rx="1.5"/></svg></div><b>Plan de salle</b><p>Dessinez vos salles et placez vos tables : libre, occupée ou à payer, en temps réel.</p></div>
+      <div class="f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></div><b>Impression cuisine &amp; bar</b><p>Les tickets s'impriment aussitôt sur vos imprimantes thermiques. Pas de double saisie.</p></div>
+      <div class="f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div><b>Carte &amp; tableau de bord</b><p>Photos, ruptures, 14 allergènes, 9 langues. CA du jour et ticket moyen d'un coup d'œil.</p></div>
+    </div>
+  </div>
+
+  <div class="band band1">
+    <div class="checks">
+      <span><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Aucune app pour vos clients</span>
+      <span><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Conforme NF525</span>
+      <span><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Installation à distance</span>
+    </div>
+    <div class="next">Les formules<b>au verso →</b></div>
+  </div>
+</section>
+
+<!-- ===================== VERSO ===================== -->
+<section class="page">
+  <div class="pad">
+    <div class="head">
+      <div class="brand"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#111111"/><rect x="17" y="26" width="66" height="15" rx="7.5" fill="#ffffff"/><rect x="43.5" y="26" width="13" height="50" rx="6.5" fill="#ffffff"/><rect x="35" y="72" width="30" height="7" rx="3.5" fill="#ffffff"/><circle cx="79" cy="20" r="9.5" fill="#10b981" stroke="#111111" stroke-width="5"/></svg>TableDirect</div>
+      <div class="htag caps">Tarifs HT · Engagement 12 mois</div>
+    </div>
+
+    <div class="eb" style="margin-top:26px">Les formules</div>
+    <h3>Deux forfaits, <span class="ser">zéro surprise</span>.</h3>
+    <p class="sub">Un abonnement logiciel tout compris, et le matériel en option si vous partez de zéro. Paiement en caisse : aucune commission TableDirect.</p>
+
+    <div class="plans">
+      <div class="plan">
+        <h4>Basic</h4>
+        <div class="pd">Commande QR, caisse et paiement en ligne</div>
+        <div class="price"><b>149</b><em>,99 €</em><small>HT<br>/ mois</small></div>
+        <div class="ttc">179,99 € TTC / mois</div>
+        <ul>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>QR codes illimités</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Paiement Stripe / SumUp</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Mode service</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>CA &amp; ticket moyen</li>
+          <li class="off"><i class="dot o"></i>Commission 0,20 € par note ≥ 10 € payée en ligne</li>
+        </ul>
+      </div>
+      <div class="plan dark">
+        <span class="badge">POPULAIRE</span>
+        <h4>Premium</h4>
+        <div class="pd">Zéro commission et statistiques avancées</div>
+        <div class="price"><b>179</b><em>,99 €</em><small>HT<br>/ mois</small></div>
+        <div class="ttc">215,99 € TTC / mois</div>
+        <ul>
+          <li class="strong"><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Tout le Basic</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>0 € de commission sur les notes</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Statistiques avancées</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Heures de pointe</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Support prioritaire</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <span class="badge">EN OPTION</span>
+        <h4>Pack matériel</h4>
+        <div class="pd">Installation et formation incluses</div>
+        <div class="price"><small style="margin:0 2px 0 0;font-size:6px">dès</small><b>149</b><em>,70 €</em><small>HT</small></div>
+        <div class="ttc">Selon engagement 12, 24 ou 36 mois</div>
+        <ul>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Mini-PC</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>2 imprimantes thermiques</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Tiroir-caisse</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Installation à distance + formation</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Garantie 12 mois</li>
+          <li class="off"><i class="dot o"></i>Tout-en-un avec tablette Lenovo : 449 € HT</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fine"><b>Exemple sur un ticket de 25 € payé en ligne (Basic) :</b> frais Stripe 1,5 % + 0,25 € et commission TableDirect 0,20 €, soit 0,83 € au total. Notes de moins de 10 € : aucune commission. TVA 20 % en sus. Engagement initial de 12 mois, puis mensuel sans engagement, résiliable avec un mois de préavis.</p>
+
+    <div class="eb" style="margin-top:18px;color:#6e6a62">Pensé pour tous les métiers de la restauration</div>
+    <div class="chips"><span>Restaurant</span><span>Brasserie</span><span>Bistrot</span><span>Pizzeria</span><span>Bar</span><span>Café</span><span>Plage</span><span>Food truck</span></div>
+    <div class="eb" style="margin-top:20px;color:#6e6a62">Comment ça marche</div>
+    <div class="steps">
+      <div class="step"><i>1</i><b>Le client scanne le QR</b><p>La carte s'ouvre dans son navigateur. Aucune app, aucune inscription.</p></div>
+      <div class="step"><i>2</i><b>Il commande et paie</b><p>Apple Pay, Google Pay, carte, ou en caisse. Reçu par email ou SMS.</p></div>
+      <div class="step"><i>3</i><b>Vous êtes notifié</b><p>La commande arrive en temps réel et les tickets s'impriment en cuisine et au bar.</p></div>
+    </div>
+  </div>
+
+  <div class="band band2">
+    <div>
+      <h5>Prêt à servir<span class="ser">sans attente ?</span></h5>
+      <div class="cta">tabledirect.fr <span>→</span></div>
+    </div>
+    <div class="right">
+      <div class="store"><svg width="13" height="16" viewBox="0 0 20 24"><path fill="#fff" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><div><small>Disponible sur</small><b>l'App Store</b></div></div>
+      <div class="url">Démo gratuite en ligne</div>
+      <p>Vos clients commandent depuis le navigateur,<br>sans rien télécharger.</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
