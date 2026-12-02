@@ -132,6 +132,33 @@ h3 .ser { font-size: 35px; }
 .po.dark .po-n { color: #b9b4aa; }
 .opts { margin-top: 9px; font: 400 6.5px/1.5 "Inter"; color: #2a2824; }
 .opts b { font-weight: 700; }
+
+/* lisibilité : forfaits et packs plus grands */
+.plans.two { margin-top: 16px; gap: 10px; }
+.plans.two .plan { padding: 16px 14px 13px; }
+.plans.two .plan h4 { font-size: 15.5px; }
+.plans.two .plan .pd { font-size: 7.8px; min-height: 0; margin-top: 3px; }
+.plans.two .price { margin-top: 10px; }
+.plans.two .price b { font-size: 34px; }
+.plans.two .price em { font-size: 17px; }
+.plans.two .price small { font-size: 7.2px; }
+.plans.two .ttc { font-size: 7.6px; padding-bottom: 9px; }
+.plans.two .plan ul { gap: 6px; margin-top: 10px; }
+.plans.two .plan li { font-size: 8.4px; grid-template-columns: 11px 1fr; gap: 6px; }
+.plans.two .dot { width: 11px; height: 11px; }
+.plans.two .dot svg { width: 7px; height: 7px; }
+.plans.two .badge { font-size: 6.2px; }
+.pack { padding: 14px 14px 12px; }
+.pack-h b { font-size: 13.5px; }
+.pack-h span { font-size: 7.6px; }
+.po { padding: 12px 12px 11px; }
+.po-t b { font-size: 11px; }
+.po-t strong { font-size: 20px; }
+.po-t small { font-size: 7.4px; }
+.po p { font-size: 8px; }
+.po .badge { font-size: 6.2px; }
+.opts { font-size: 7.8px; }
+.fine { font-size: 7px; }
 </style>
 </head>
 <body>
@@ -162,7 +189,7 @@ h3 .ser { font-size: 35px; }
     <div class="sh"><h2>Tout votre restaurant, <span class="ser">au même endroit</span></h2><small>6 outils, 1 application</small></div>
     <div class="feats">
       <div class="f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><b>Commande QR</b><p>Le client scanne, commande, paie ou appelle le serveur depuis son téléphone. Aucune app à installer.</p></div>
-      <div class="f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><b>Paiement sans commission</b><p>Apple Pay, Google Pay, carte, prépaiement et pourboire en ligne. 0 commission sur les paiements.</p></div>
+      <div class="f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><b>Paiement intégré</b><p>Apple Pay, Google Pay, carte, prépaiement et pourboire en ligne, encaissés sur votre compte.</p></div>
       <div class="f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><b>Caisse NF525</b><p>Espèces, CB, QR, titres-resto, split bill, tiroir-caisse, PIN serveur et multi-caisses en temps réel.</p></div>
       <div class="f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><circle cx="17" cy="17" r="3"/><rect x="4" y="14" width="6" height="6" rx="1.5"/></svg></div><b>Plan de salle</b><p>Vos salles et vos tables en temps réel (libre, occupée, à payer), avec minuteur de service.</p></div>
       <div class="f"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></div><b>Impression cuisine &amp; bar</b><p>Tickets imprimés automatiquement, avec une cadence anti-rush pour soulager la cuisine.</p></div>
@@ -172,7 +199,7 @@ h3 .ser { font-size: 35px; }
 
   <div class="band band1">
     <div class="checks">
-      <span><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>0 commission sur les paiements</span>
+      <span><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Aucune app pour vos clients</span>
       <span><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Conforme NF525</span>
       <span><i class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Installation incluse</span>
     </div>
@@ -189,8 +216,8 @@ h3 .ser { font-size: 35px; }
     </div>
 
     <div class="eb" style="margin-top:22px">Les formules</div>
-    <h3>Deux forfaits, <span class="ser">zéro commission</span>.</h3>
-    <p class="sub">Un abonnement logiciel tout compris, sans commission sur les paiements. Le matériel et l'installation sont réglés une fois, à l'inscription.</p>
+    <h3>Deux forfaits, <span class="ser">sans surprise</span>.</h3>
+    <p class="sub">Un abonnement logiciel tout compris. Le matériel et l'installation sont facturés une seule fois, à l'inscription.</p>
 
     <div class="plans two">
       <div class="plan">
@@ -200,37 +227,35 @@ h3 .ser { font-size: 35px; }
         <div class="ttc">179,99 € TTC / mois</div>
         <ul>
           <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Commande &amp; paiement QR, sans app client</li>
-          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Appel serveur et réservations en ligne</li>
-          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Menu 9 langues, 14 allergènes</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Appel serveur &amp; réservations en ligne</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Menu 9 langues &amp; 14 allergènes</li>
           <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Split bill, prépaiement &amp; pourboire</li>
-          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Caisse NF525, multi-caisses, PIN serveur</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Caisse NF525, multi-caisses &amp; PIN serveur</li>
           <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Impression auto cuisine &amp; bar</li>
-          <li class="strong"><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>0 commission sur les paiements</li>
           <li class="off"><i class="dot o"></i>Statistiques réservées au Premium</li>
         </ul>
       </div>
       <div class="plan dark">
         <span class="badge">POPULAIRE</span>
         <h4>Premium</h4>
-        <div class="pd">Pour piloter votre activité</div>
+        <div class="pd">Pour piloter votre activité au quotidien</div>
         <div class="price"><b>179</b><em>,99 €</em><small>HT<br>/ mois</small></div>
         <div class="ttc">215,99 € TTC / mois</div>
         <ul>
           <li class="strong"><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Tout le Basic</li>
-          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Statistiques avancées : CA, top plats, heatmap</li>
-          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Heures de pointe</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Statistiques avancées</li>
+          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>CA, top plats &amp; heatmap</li>
           <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Support prioritaire</li>
-          <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>0 commission sur les paiements</li>
         </ul>
       </div>
     </div>
 
     <div class="pack">
-      <div class="pack-h"><b>Pack matériel &amp; installation</b><span>Réglé une fois à l'inscription · installation incluse</span></div>
+      <div class="pack-h"><b>Pack matériel &amp; installation</b><span>Facturé une seule fois à l'inscription · installation incluse</span></div>
       <div class="packs">
         <div class="po">
           <div class="po-t"><b>Essentiel</b><strong>420 € <small>HT</small></strong></div>
-          <p>2 imprimantes thermiques, tiroir-caisse et stickers QR pour vos tables.</p>
+          <p>2 imprimantes thermiques, tiroir-caisse et QR codes personnalisés pour vos tables.</p>
           <p class="po-n">Tablette et pads non inclus</p>
         </div>
         <div class="po dark">
@@ -240,13 +265,11 @@ h3 .ser { font-size: 35px; }
           <p class="po-n">Tout le matériel inclus</p>
         </div>
       </div>
-      <p class="opts">En option avec le pack Essentiel : tablette Doogee Tab E3+ <b>159 € HT</b> · pad serveur Doogee 56X <b>95 € HT</b> l'unité, pour prendre les commandes à table.</p>
+      <p class="opts">En option avec le pack Essentiel : tablette Doogee Tab E3+ <b>159 € HT</b> · pad serveur Doogee 56X <b>95 € HT</b> l'unité.</p>
     </div>
 
     <p class="fine"><b>Tarifs HT, TVA 20 % en sus et récupérable.</b> Engagement initial de 12 mois ferme, puis mensuel sans engagement, résiliable avec un mois de préavis. À l'inscription, vous ne payez que le pack matériel. Le premier prélèvement mensuel a lieu le jour de l'installation, au plus tôt 15 jours après.</p>
 
-    <div class="eb" style="margin-top:11px;color:#6e6a62">Pensé pour tous les métiers de la restauration</div>
-    <div class="chips"><span>Restaurant</span><span>Brasserie</span><span>Bistrot</span><span>Pizzeria</span><span>Bar</span><span>Café</span><span>Plage</span><span>Food truck</span></div>
   </div>
 
   <div class="band band2">
@@ -256,8 +279,8 @@ h3 .ser { font-size: 35px; }
     </div>
     <div class="right">
       <div class="store"><svg width="13" height="16" viewBox="0 0 20 24"><path fill="#fff" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><div><small>Disponible sur</small><b>l'App Store</b></div></div>
-      <div class="url">Démo gratuite en ligne</div>
-      <p>Vos clients commandent depuis le navigateur,<br>sans rien télécharger.</p>
+      <div class="url">contact@tabledirect.fr</div>
+      <p>Démo gratuite en ligne sur tabledirect.fr</p>
     </div>
   </div>
 </section>
