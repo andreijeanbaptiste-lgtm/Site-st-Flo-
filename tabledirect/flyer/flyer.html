@@ -69,7 +69,7 @@ h1 .ser { font-size: 39px; letter-spacing: -0.02em; }
 /* verso */
 h3 { font: 800 31px/1 "Inter"; letter-spacing: -0.055em; margin-top: 8px; }
 h3 .ser { font-size: 35px; }
-.sub { margin-top: 9px; font: 400 8.6px/1.5 "Inter"; color: #2a2824; max-width: 330px; }
+.sub { margin-top: 8px; font: 400 8.6px/1.5 "Inter"; color: #2a2824; max-width: 480px; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 26px; align-items: stretch; }
 .plan { position: relative; border: 1.2px solid var(--ink); border-radius: 13px; padding: 14px 11px 12px; background: var(--paper); display: flex; flex-direction: column; }
 .plan.dark { background: var(--ink); color: #fff; }
@@ -97,7 +97,7 @@ h3 .ser { font-size: 35px; }
 .fine b { color: var(--ink); font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
 .chips span { font: 600 7px "Inter"; padding: 5px 9px; border: 1.2px solid var(--ink); border-radius: 99px; }
-.band2 { display: flex; justify-content: space-between; align-items: center; padding: 20px 34px 22px; }
+.band2 { display: flex; justify-content: space-between; align-items: center; padding: 17px 34px 18px; }
 .band2 h5 { font: 800 22px/1 "Inter"; letter-spacing: -0.05em; }
 .band2 h5 .ser { display: block; font-size: 25px; margin-top: 1px; }
 .cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 11px; background: var(--paper); color: var(--ink); font: 700 9px "Inter"; padding: 7px 10px; border-radius: 7px; }
@@ -173,6 +173,10 @@ h3 .ser { font-size: 35px; }
 .opt2-p i { font: 800 12.5px "Inter"; font-style: normal; letter-spacing: -0.03em; }
 .opt2-p small { font: 600 6.4px/1.15 "Inter"; margin-left: 3px; padding-bottom: 1px; }
 .opt2-n { font: 400 7px "Inter"; color: var(--sub); margin-top: 4px; }
+.refer { margin-top: 9px; display: flex; align-items: center; gap: 10px; background: #10b981; color: #fff; border-radius: 11px; padding: 8px 12px; }
+.refer-b { flex: none; font: 700 6.4px "Inter"; letter-spacing: .14em; text-transform: uppercase; background: #fff; color: #047857; padding: 4px 8px; border-radius: 99px; }
+.refer p { font: 400 7.6px/1.45 "Inter"; }
+.refer b { font-weight: 800; font-size: 8.6px; }
 </style>
 </head>
 <body>
@@ -226,19 +230,18 @@ h3 .ser { font-size: 35px; }
   <div class="pad">
     <div class="head">
       <div class="brand"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#111111"/><rect x="17" y="26" width="66" height="15" rx="7.5" fill="#ffffff"/><rect x="43.5" y="26" width="13" height="50" rx="6.5" fill="#ffffff"/><rect x="35" y="72" width="30" height="7" rx="3.5" fill="#ffffff"/><circle cx="79" cy="20" r="9.5" fill="#10b981" stroke="#111111" stroke-width="5"/></svg>TableDirect</div>
-      <div class="htag caps">Tarifs HT · Engagement 12 mois minimum</div>
     </div>
 
-    <div class="eb" style="margin-top:22px">Les formules</div>
+    <div class="eb" style="margin-top:16px">Les formules</div>
     <h3>Deux forfaits, <span class="ser">sans surprise</span>.</h3>
-    <p class="sub">Un abonnement logiciel tout compris. Le matériel et l'installation sont facturés une seule fois, à l'inscription.</p>
+    <p class="sub">Un abonnement logiciel tout compris, et un pack matériel facturé une seule fois à l'inscription.</p>
 
     <div class="plans two">
       <div class="plan">
         <h4>Basic</h4>
         <div class="pd">Toute la commande QR et la caisse</div>
         <div class="price"><b>149</b><em>,99 €</em><small>HT<br>/ mois</small></div>
-        <div class="ttc">179,99 € TTC / mois</div>
+        <div class="ttc">Tarifs HT · Engagement 12 mois</div>
         <ul>
           <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Commande &amp; paiement QR, sans app client</li>
           <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Appel serveur &amp; réservations en ligne</li>
@@ -253,7 +256,7 @@ h3 .ser { font-size: 35px; }
         <h4>Premium</h4>
         <div class="pd">Pour piloter votre activité au quotidien</div>
         <div class="price"><b>179</b><em>,99 €</em><small>HT<br>/ mois</small></div>
-        <div class="ttc">215,99 € TTC / mois</div>
+        <div class="ttc">Tarifs HT · Engagement 12 mois</div>
         <ul>
           <li class="strong"><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Tout le Basic</li>
           <li><i class="dot"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Statistiques avancées</li>
@@ -261,7 +264,7 @@ h3 .ser { font-size: 35px; }
         <div class="opt2">
           <div class="opt2-h"><span>Option 2 ans</span><em>−15 € / mois</em></div>
           <div class="opt2-p"><b>164</b><i>,99 €</i><small>HT<br>/ mois</small></div>
-          <div class="opt2-n">197,99 € TTC / mois · engagement 24 mois</div>
+          <div class="opt2-n">Tarif HT · Engagement 24 mois</div>
         </div>
       </div>
     </div>
@@ -284,7 +287,11 @@ h3 .ser { font-size: 35px; }
       <p class="opts">En option avec le pack Essentiel : tablette Doogee Tab E3+ <b>159 € HT</b> · pad serveur Doogee 56X <b>95 € HT</b> l'unité.<br><b>Pas de pad ?</b> Vos serveurs peuvent prendre les commandes depuis leur téléphone personnel.</p>
     </div>
 
-    <p class="fine"><b>Tarifs HT, TVA 20 % en sus et récupérable.</b> Engagement initial de 12 mois ferme (24 mois avec l'option Premium 2 ans), puis mensuel sans engagement, résiliable avec un mois de préavis. À l'inscription, vous ne payez que le pack matériel. Le premier prélèvement mensuel a lieu le jour de l'installation, au plus tôt 15 jours après.</p>
+    <div class="refer">
+      <span class="refer-b">Parrainage</span>
+      <p><b>1 restaurant parrainé = 1 mois d'abonnement offert.</b> Recommandez TableDirect à un confrère.</p>
+    </div>
+    <p class="fine"><b>Tarifs HT, TVA 20 % en sus et récupérable.</b> Engagement initial ferme, puis mensuel résiliable avec un mois de préavis. À l'inscription, seul le pack matériel est facturé ; le premier prélèvement a lieu le jour de l'installation, au plus tôt 15 jours après.</p>
 
   </div>
 
