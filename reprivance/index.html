@@ -3,7 +3,7 @@
 <style>
 /* Layout : scène 16:9 de 1920×1080 pilotée par la timeline des voix (timeline.js). Bureau illustré, interface Reprivance, sous-titres en bas. */
 :root {
-  --navy: #1b2b4b; --ink: #14213d; --wall: #f4ecdf; --floor: #d9c7ad; --amber: #e9a23b; --teal: #2a9d8f;
+  --navy: #142d42; --mint: #42d5bb; --ink: #14213d; --wall: #f4ecdf; --floor: #d9c7ad; --amber: #e9a23b; --teal: #2a9d8f;
   --sky: #dbe7f3; --paper: #ffffff; --mute: #6b7280; --line: #e5e7eb;
   --ui: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif; --hand: "Caveat", cursive;
   color-scheme: dark;
@@ -36,7 +36,7 @@ body { background: #0f172a; color: #fff; font-family: var(--ui); padding-block: 
 #ui { left: 0; top: 0; width: 1920px; height: 1080px; background: #e9eef5; transform-origin: 0 0; }
 .win { left: 120px; top: 70px; width: 1680px; height: 830px; border-radius: 28px; background: #f7f8fb; box-shadow: 0 30px 80px rgba(20,33,61,.18); overflow: hidden; }
 .bar { height: 84px; display: flex; align-items: center; gap: 40px; padding: 0 36px; background: #fff; border-bottom: 1px solid var(--line); }
-.logo { display: flex; align-items: center; gap: 14px; font: 800 32px var(--ui); color: var(--navy); letter-spacing: -0.03em; }
+.logo { display: flex; align-items: center; gap: 14px; font: 800 28px var(--ui); color: var(--navy); letter-spacing: .08em; }
 .logo svg { width: 46px; height: 46px; display: block; }
 .nav { display: flex; gap: 28px; font: 600 20px var(--ui); color: var(--mute); }
 .nav span.on { color: var(--navy); }
@@ -55,9 +55,12 @@ body { background: #0f172a; color: #fff; font-family: var(--ui); padding-block: 
 .tag { justify-self: start; font: 700 14px var(--ui); padding: 5px 10px; border-radius: 99px; background: #fdf3e2; color: #9a5b00; }
 .tagline { left: 0; right: 0; top: 760px; text-align: center; font: 800 46px var(--ui); color: var(--navy); letter-spacing: -0.02em; }
 .tagline span { display: inline-block; margin: 0 14px; }
-.tagline span:nth-child(2) { color: var(--amber); }
+.tagline span:nth-child(2) { color: #1fae96; }
 .tagline span:nth-child(3) { color: var(--teal); }
 
+#brandPop { inset: 0; background: #142d42; display: flex; align-items: center; justify-content: center; gap: 90px; z-index: 5; }
+#brandPop .lgb { width: 300px; height: 280px; display: block; }
+#brandPop b { font: 800 150px var(--ui); color: #fff; letter-spacing: .06em; }
 /* repreneur */
 .crit { left: 40px; top: 36px; width: 560px; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px; display: grid; gap: 22px; }
 .fl { font: 700 17px var(--ui); color: var(--mute); text-transform: uppercase; letter-spacing: .08em; }
@@ -65,7 +68,7 @@ body { background: #0f172a; color: #fff; font-family: var(--ui); padding-block: 
 .chip { font: 700 20px var(--ui); padding: 10px 16px; border-radius: 12px; background: #f1f5f9; color: #334155; }
 .chip.on { background: var(--navy); color: #fff; }
 .rng { margin-top: 14px; height: 10px; border-radius: 5px; background: #e2e8f0; position: relative; }
-.rng i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--amber); }
+.rng i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--mint); }
 .rngv { display: flex; justify-content: space-between; font: 800 22px var(--ui); color: var(--navy); margin-top: 10px; }
 .res { left: 640px; top: 36px; width: 960px; display: grid; gap: 14px; }
 .rr { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; align-items: center; }
@@ -91,7 +94,7 @@ body { background: #0f172a; color: #fff; font-family: var(--ui); padding-block: 
 .meet { display: flex; align-items: center; gap: 40px; margin-top: 120px; }
 .pp { display: grid; justify-items: center; gap: 14px; font: 800 28px var(--ui); color: var(--navy); }
 .pp .ring { width: 220px; height: 220px; border-radius: 50%; background: #fff; overflow: hidden; box-shadow: 0 0 0 8px #fff, 0 20px 40px rgba(20,33,61,.15); }
-.link { width: 300px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--navy), var(--amber)); position: relative; transform-origin: 0 50%; }
+.link { width: 300px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--navy), var(--mint)); position: relative; transform-origin: 0 50%; }
 .meet-t { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font: 800 52px var(--ui); color: var(--navy); letter-spacing: -0.03em; }
 
 /* fiche entreprise */
@@ -121,13 +124,13 @@ body { background: #0f172a; color: #fff; font-family: var(--ui); padding-block: 
 .bf b { font: 800 28px var(--ui); color: var(--navy); }
 
 /* fin */
-#end { left: 0; top: 0; width: 1920px; height: 1080px; background: radial-gradient(circle at 50% 45%, #ffffff, #e9eef5 70%); }
+#end { left: 0; top: 0; width: 1920px; height: 1080px; background: radial-gradient(circle at 50% 45%, #1d3a55, #142d42 70%); }
 .word { display: flex; align-items: center; gap: 14px; font: 800 38px var(--ui); color: var(--navy); background: #fff; padding: 18px 28px; border-radius: 22px; box-shadow: 0 16px 40px rgba(20,33,61,.12); }
-.word i { width: 16px; height: 16px; border-radius: 50%; background: var(--amber); }
-#endLogo { left: 0; right: 0; top: 330px; display: grid; justify-items: center; gap: 20px; }
-#endLogo svg { width: 190px; height: 190px; }
-#endLogo b { font: 800 110px var(--ui); color: var(--navy); letter-spacing: -0.045em; line-height: 1; }
-#endTag { left: 0; right: 0; top: 650px; text-align: center; font: 600 34px var(--ui); color: #475569; }
+.word i { width: 16px; height: 16px; border-radius: 50%; background: var(--mint); }
+#endLogo { left: 0; right: 0; top: 340px; display: flex; justify-content: center; align-items: center; gap: 60px; }
+#endLogo .lgb { width: 220px; height: 205px; display: block; }
+#endLogo b { font: 800 110px var(--ui); color: #fff; letter-spacing: .06em; line-height: 1; }
+#endTag { left: 0; right: 0; top: 600px; text-align: center; font: 600 34px var(--ui); color: #c9d6e2; }
 
 /* intervenants et sous-titres */
 .av { width: 132px; height: 132px; border-radius: 50%; background: #fff; overflow: hidden; box-shadow: 0 0 0 6px #fff, 0 12px 30px rgba(20,33,61,.2); }
@@ -137,7 +140,7 @@ body { background: #0f172a; color: #fff; font-family: var(--ui); padding-block: 
 .sb span { font: 600 32px/1.35 var(--ui); text-wrap: balance; }
 #title { left: 0; right: 0; top: 0; bottom: 0; display: grid; place-items: center; background: var(--navy); color: #fff; }
 #title div { text-align: center; }
-#title small { display: block; font: 700 24px var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--amber); }
+#title small { display: block; font: 700 24px var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--mint); }
 #title b { display: block; font: 700 120px var(--hand); margin-top: 6px; }
 </style>
 
@@ -198,8 +201,9 @@ body { background: #0f172a; color: #fff; font-family: var(--ui); padding-block: 
 
   <!-- ===== interface Reprivance ===== -->
   <div class="a" id="ui">
+    <div class="a" id="brandPop"><span class="lgb"></span><b>REPRIVANCE</b></div>
     <div class="a win" id="win">
-      <div class="bar"><div class="logo"><span class="lg"></span>Reprivance</div><div class="nav"><span class="on" id="nav1">Rechercher</span><span id="nav2">Analyser</span><span id="nav3">Transmettre</span></div><div class="me"></div></div>
+      <div class="bar"><div class="logo"><span class="lg"></span>REPRIVANCE</div><div class="nav"><span class="on" id="nav1">Rechercher</span><span id="nav2">Analyser</span><span id="nav3">Transmettre</span></div><div class="me"></div></div>
       <!-- accueil -->
       <div class="pane" id="p0">
         <div class="h1">Bienvenue sur Reprivance</div>
@@ -257,7 +261,7 @@ body { background: #0f172a; color: #fff; font-family: var(--ui); padding-block: 
     <div class="row f" style="border:0"><span>Points forts</span><div class="pts"><i>Clientèle fidèle</i><i>Carnet de commandes</i><i>Équipe qualifiée</i></div></div>
     <div class="tog" id="tog"><div><b>Déclarer mon intention de transmission</b><small id="togS">À terme, si le cadre juridique est validé</small></div><div class="sw" id="sw"></div></div>
   </div>
-  <div class="a" id="experts">Reprivance ne remplace pas <i>Experts-comptables</i><i>Avocats</i><i>Banques</i> elle vous aide à préparer.</div>
+  <div class="a" id="experts"><span class="lgb" style="width:46px;height:44px;display:block"></span>Reprivance ne remplace pas <i>Experts-comptables</i><i>Avocats</i><i>Banques</i> elle vous aide à préparer.</div>
 
   <!-- avant / après -->
   <div class="a" id="split">
@@ -286,11 +290,11 @@ body { background: #0f172a; color: #fff; font-family: var(--ui); padding-block: 
 
   <!-- fin -->
   <div class="a" id="end">
-    <div class="a" id="endLogo"><span class="lg" style="width:190px;height:190px;display:block"></span><b>Reprivance</b></div>
-    <div class="a word" id="w1" style="left:330px;top:240px"><i></i>Rechercher</div>
-    <div class="a word" id="w2" style="left:1300px;top:240px"><i></i>Analyser</div>
-    <div class="a word" id="w3" style="left:300px;top:560px"><i></i>Transmettre</div>
-    <div class="a word" id="w4" style="left:1320px;top:560px"><i></i>Reprendre</div>
+    <div class="a" id="endLogo"><span class="lgb"></span><b>REPRIVANCE</b></div>
+    <div class="a word" id="w1" style="left:380px;top:170px"><i></i>Rechercher</div>
+    <div class="a word" id="w2" style="left:1290px;top:170px"><i></i>Analyser</div>
+    <div class="a word" id="w3" style="left:350px;top:720px"><i></i>Transmettre</div>
+    <div class="a word" id="w4" style="left:1300px;top:720px"><i></i>Reprendre</div>
     <div class="a" id="endTag">Mieux préparer la transmission et la reprise d'entreprise.</div>
   </div>
 
@@ -326,8 +330,11 @@ const LN = TL.lines;
 const vis = (t, a, b, f = .5) => Math.min(p(t, a, a + f), 1 - p(t, b - f, b));
 
 /* ---------- logo ---------- */
-const LOGO = '<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#1b2b4b"/><path d="M26 30 L48 50 L26 70" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 30 L72 50 L50 70" fill="none" stroke="#e9a23b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const MARK = (fg = '#ffffff') => `<path d="M0 6 Q0 0 6 0 H150 A80 80 0 0 1 150 160 H88 V128 H150 A48 48 0 0 0 150 32 H34 V245 H0 Z" fill="${fg}"/><g fill="none" stroke="#42d5bb" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M93 250 L262 78"/><path d="M175 74 H265 V165"/></g>`;
+const LOGO = `<svg viewBox="-30 -30 340 340"><rect x="-30" y="-30" width="340" height="340" rx="80" fill="#142d42"/>${MARK()}</svg>`;
+const LOGO_BARE = `<svg viewBox="-12 -12 300 290">${MARK()}</svg>`;
 document.querySelectorAll('.lg').forEach(e => e.innerHTML = LOGO);
+document.querySelectorAll('.lgb').forEach(e => e.innerHTML = LOGO_BARE);
 
 /* ---------- personnages ---------- */
 const MOUTH = { smile: 'M134 190 Q150 204 166 190', neutral: 'M137 193 Q150 196 163 193', frown: 'M137 198 Q150 189 163 198', small: 'M141 194 Q150 197 159 194' };
@@ -337,7 +344,7 @@ function charSVG(o) {
   const legs = o.full ? `<path d="M74 470 L226 470 L220 728 L162 728 L150 540 L138 728 L80 728 Z" fill="${o.pants}"/><ellipse cx="108" cy="736" rx="40" ry="14" fill="#1f2937"/><ellipse cx="192" cy="736" rx="40" ry="14" fill="#1f2937"/>` : '';
   const arms = o.tablet
     ? `<path d="M72 300 Q52 392 118 414" fill="none" stroke="${o.suit}" stroke-width="40" stroke-linecap="round"/><path d="M228 300 Q248 392 182 414" fill="none" stroke="${o.suit}" stroke-width="40" stroke-linecap="round"/>
-       <g id="${id}-tab" transform="rotate(-6 150 392)"><rect x="92" y="352" width="116" height="84" rx="10" fill="#1f2937"/><rect x="100" y="360" width="100" height="68" rx="5" fill="#dbe7f3"/><path d="M112 376 L132 392 L112 408" fill="none" stroke="#1b2b4b" stroke-width="6" stroke-linecap="round"/><path d="M134 376 L154 392 L134 408" fill="none" stroke="#e9a23b" stroke-width="6" stroke-linecap="round"/></g>
+       <g id="${id}-tab" transform="rotate(-6 150 392)"><rect x="92" y="352" width="116" height="84" rx="10" fill="#1f2937"/><rect x="100" y="360" width="100" height="68" rx="5" fill="#dbe7f3"/><g transform="translate(127 368) scale(.19)">${MARK('#142d42')}</g></g>
        <circle cx="114" cy="414" r="17" fill="${o.skin}"/><circle cx="186" cy="414" r="17" fill="${o.skin}"/>`
     : `<path d="M66 300 Q48 390 70 466" fill="none" stroke="${o.suit}" stroke-width="40" stroke-linecap="round"/><path d="M234 300 Q252 390 230 466" fill="none" stroke="${o.suit}" stroke-width="40" stroke-linecap="round"/>`;
   const shirt = o.tie
@@ -459,6 +466,11 @@ function render(t) {
   const ui = $('ui'); ui.style.opacity = uiV;
   const uz = lerp(.12, 1, zu) * lerp(1, .12, zo);
   ui.style.transform = `translate(${lerp(1380, 0, Math.min(zu, 1 - zo))}px, ${lerp(440, 0, Math.min(zu, 1 - zo))}px) scale(${uz})`;
+  const l7 = LN[7], l9 = LN[9];
+  const bp = Math.min(p(t, l7.start + 1.4, l7.start + 1.9), 1 - p(t, l9.start + .3, l9.start + .9));
+  $('brandPop').style.opacity = bp;
+  $('brandPop').firstElementChild.style.transform = `scale(${lerp(.7, 1, back(p(t, l7.start + 1.4, l7.start + 2.2)))})`;
+  $('brandPop').lastElementChild.style.transform = `translateX(${lerp(-40, 0, eo(p(t, l7.start + 1.6, l7.start + 2.4)))}px)`;
   const p0 = $('p0'), p1 = $('p1');
   p0.style.opacity = 1 - p(t, s5.start, s5.start + .6); p1.style.opacity = p(t, s5.start, s5.start + .6);
   ['nav1', 'nav2', 'nav3'].forEach((id, k) => $(id).classList.toggle('on', t < s5.start ? k === 0 : (k === 0 && t < LN[13].start) || (k === 1 && t >= LN[13].start)));
