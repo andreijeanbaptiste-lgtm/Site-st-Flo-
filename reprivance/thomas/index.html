@@ -1,0 +1,482 @@
+<title>Reprivance L'histoire de Thomas</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* Layout : scène 16:9 de 1920×1080 pilotée par la timeline des voix. Appartement de Thomas, interface Reprivance, sous-titres en bas. */
+:root {
+  --navy: #142d42; --mint: #42d5bb; --ink: #14213d; --wall: #e9eef4; --mute: #6b7280; --line: #e5e7eb; --sky: #dbe7f3; --mustard: #e0a43a;
+  --ui: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif; --hand: "Caveat", cursive;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: #0f172a; color: #fff; font-family: var(--ui); padding-block: 24px; padding-inline: 16px; }
+.wrap { max-width: 1280px; margin: 0 auto; display: grid; gap: 14px; }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: var(--wall); }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--wall); color: var(--ink); }
+.a { position: absolute; }
+.controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn { font: 700 14px var(--ui); color: var(--ink); background: #fff; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; }
+.btn:focus-visible, #scrub:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+#scrub { flex: 1 1 240px; min-width: 0; accent-color: var(--mint); }
+#time { font: 600 13px var(--ui); color: #cbd5e1; font-variant-numeric: tabular-nums; }
+.note { font-size: 13px; color: #94a3b8; }
+
+/* appartement */
+#flat { left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 900px 500px; }
+#thomasO { left: 560px; top: 300px; width: 375px; height: 372px; overflow: hidden; }
+#thomasO svg { height: 588px; }
+#poster { left: 230px; top: 170px; width: 300px; height: 220px; background: #142d42; border: 10px solid #fff; box-shadow: 0 10px 24px rgba(20,33,61,.15); display: grid; place-items: center; text-align: center; color: #fff; }
+#poster b { display: block; font: 700 54px/1 var(--hand); }
+#poster small { display: block; font: 700 16px var(--ui); letter-spacing: .2em; color: var(--mint); margin-top: 8px; }
+.tab { width: 300px; background: #fff; border-radius: 14px; box-shadow: 0 14px 30px rgba(20,33,61,.18); overflow: hidden; }
+.tab .tb { height: 30px; background: #eef2f7; display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+.tab .tb i { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; }
+.tab .tb span { font: 700 13px var(--ui); color: #475569; margin-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tab .bd { padding: 12px 14px 14px; display: grid; gap: 7px; }
+.tab .bd b { font: 800 20px var(--ui); color: var(--ink); }
+.tab .bd p { height: 8px; border-radius: 4px; background: #e2e8f0; }
+.num { font: 800 44px var(--ui); color: #94a3b8; }
+#counter { left: 760px; top: 40px; background: #ef4444; color: #fff; font: 800 26px var(--ui); padding: 10px 20px; border-radius: 99px; box-shadow: 0 10px 24px rgba(239,68,68,.35); }
+#dim { inset: 0; background: rgba(20,33,61,.35); }
+
+/* interface Reprivance */
+#ui { left: 0; top: 0; width: 1920px; height: 1080px; background: #e9eef5; transform-origin: 0 0; }
+.win { left: 120px; top: 70px; width: 1680px; height: 830px; border-radius: 28px; background: #f7f8fb; box-shadow: 0 30px 80px rgba(20,33,61,.18); overflow: hidden; }
+.bar { height: 84px; display: flex; align-items: center; gap: 40px; padding: 0 36px; background: #fff; border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 14px; font: 800 28px var(--ui); color: var(--navy); letter-spacing: .08em; }
+.logo .lg { width: 46px; height: 46px; display: block; }
+.nav { display: flex; gap: 28px; font: 600 20px var(--ui); color: var(--mute); }
+.nav span.on { color: var(--navy); }
+.me { margin-left: auto; width: 46px; height: 46px; border-radius: 50%; background: var(--sky); }
+.pane { position: absolute; left: 0; right: 0; top: 84px; bottom: 0; padding: 36px 40px; }
+.h1 { font: 800 32px var(--ui); color: var(--navy); letter-spacing: -0.02em; }
+.crit { left: 40px; top: 36px; width: 560px; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px; display: grid; gap: 22px; }
+.fl { font: 700 17px var(--ui); color: var(--mute); text-transform: uppercase; letter-spacing: .08em; }
+.fv { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+.chip { font: 700 20px var(--ui); padding: 10px 16px; border-radius: 12px; background: #f1f5f9; color: #334155; }
+.chip.on { background: var(--navy); color: #fff; }
+.rng { margin-top: 14px; height: 10px; border-radius: 5px; background: #e2e8f0; position: relative; }
+.rng i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--mint); }
+.rngv { display: flex; justify-content: space-between; font: 800 22px var(--ui); color: var(--navy); margin-top: 10px; }
+.res { left: 640px; top: 36px; width: 960px; display: grid; gap: 14px; }
+.rr { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; align-items: center; position: relative; }
+.rr .ph { width: 64px; height: 64px; border-radius: 14px; }
+.rr b { font: 800 22px var(--ui); color: var(--navy); }
+.rr small { display: block; font: 500 17px var(--ui); color: var(--mute); margin-top: 2px; }
+.match { font: 800 20px var(--ui); color: #1f7a6f; background: #e6f5f3; padding: 8px 14px; border-radius: 12px; }
+.opp { position: absolute; right: 120px; top: -14px; font: 800 15px var(--ui); background: var(--mustard); color: #fff; padding: 6px 12px; border-radius: 99px; white-space: nowrap; }
+.cmp { outline: 3px solid var(--mint); }
+.fict { right: 40px; bottom: 26px; font: 600 15px var(--ui); color: #94a3b8; }
+/* fiche entreprise */
+.fiche { left: 40px; top: 30px; right: 40px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 20px; }
+.fh { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 18px 24px; }
+.fh .ph { width: 74px; height: 74px; border-radius: 16px; background: linear-gradient(135deg,#f6d6a8,#e0a43a); }
+.fh b { font: 800 30px var(--ui); color: var(--navy); }
+.fh small { display: block; font: 500 19px var(--ui); color: var(--mute); }
+.pn { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: grid; gap: 12px; align-content: start; }
+.pn h4 { font: 800 22px var(--ui); color: var(--navy); }
+.pn p { font: 500 17px var(--ui); color: var(--mute); }
+.big { font: 800 40px var(--ui); color: var(--navy); letter-spacing: -0.02em; }
+.bars3 { display: flex; align-items: flex-end; gap: 16px; height: 150px; border-bottom: 2px solid var(--line); }
+.bars3 div { flex: 1; border-radius: 10px 10px 0 0; background: var(--sky); transform-origin: 50% 100%; }
+.bars3 div:last-child { background: var(--navy); }
+.yrs { display: flex; gap: 16px; font: 600 15px var(--ui); color: var(--mute); }
+.yrs span { flex: 1; text-align: center; }
+.gauge { height: 16px; border-radius: 8px; background: linear-gradient(90deg, #e2e8f0, #e2e8f0); position: relative; margin-top: 8px; }
+.gauge i { position: absolute; top: -4px; bottom: -4px; border-radius: 8px; background: var(--mint); }
+.sim { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 16px; align-items: center; background: var(--navy); color: #fff; border-radius: 22px; padding: 20px 26px; }
+.sim div small { display: block; font: 600 15px var(--ui); color: #9fb3c8; text-transform: uppercase; letter-spacing: .06em; }
+.sim div b { display: block; font: 800 28px var(--ui); margin-top: 4px; }
+.sim .ok { font: 700 17px var(--ui); background: rgba(66,213,187,.18); color: var(--mint); padding: 10px 14px; border-radius: 12px; white-space: nowrap; }
+
+/* chez Marc */
+#marcScene { left: 0; top: 0; width: 1920px; height: 1080px; background: #f4ecdf; overflow: hidden; }
+#mPoster { left: 1100px; top: 190px; width: 340px; height: 220px; background: #fffaf0; border: 12px solid #7a5232; display: grid; place-items: center; text-align: center; }
+#mPoster small { display: block; font: 700 17px var(--ui); letter-spacing: .14em; text-transform: uppercase; color: #7a5232; }
+#mPoster b { display: block; font: 700 44px/1 var(--hand); color: var(--navy); margin-top: 6px; }
+#mPoster i { display: block; font: 800 38px var(--ui); font-style: normal; color: #e9a23b; margin-top: 4px; }
+
+/* fin */
+#split { left: 0; top: 0; width: 1920px; height: 1080px; }
+.half { top: 0; bottom: 0; width: 960px; overflow: hidden; }
+.half h3 { position: absolute; left: 0; right: 0; top: 110px; text-align: center; font: 800 40px var(--ui); color: var(--navy); }
+.half h3 small { display: block; font: 600 24px var(--ui); color: var(--mute); margin-top: 6px; }
+#centerMark { left: 840px; top: 380px; width: 240px; height: 240px; border-radius: 60px; background: var(--navy); display: grid; place-items: center; box-shadow: 0 30px 70px rgba(20,33,61,.35); }
+#centerMark span { width: 150px; height: 140px; display: block; }
+#end { inset: 0; background: radial-gradient(circle at 50% 42%, #1d3a55, #142d42 70%); color: #fff; }
+#endLogo { left: 0; right: 0; top: 280px; display: flex; justify-content: center; align-items: center; gap: 60px; }
+#endLogo span { width: 210px; height: 196px; display: block; }
+#endLogo b { font: 800 112px var(--ui); letter-spacing: .06em; }
+#endWords { left: 0; right: 0; top: 560px; display: flex; justify-content: center; gap: 46px; font: 800 52px var(--ui); }
+#endWords span { display: flex; align-items: center; gap: 16px; }
+#endWords span::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--mint); }
+#endTag { left: 0; right: 0; top: 680px; text-align: center; font: 600 36px var(--ui); color: #c9d6e2; }
+
+/* intervenants et sous-titres */
+.av { width: 132px; height: 132px; border-radius: 50%; background: #fff; overflow: hidden; box-shadow: 0 0 0 6px #fff, 0 12px 30px rgba(20,33,61,.2); }
+#subs { left: 240px; right: 240px; bottom: 40px; display: flex; justify-content: center; }
+.sb { display: flex; align-items: flex-start; gap: 16px; background: rgba(20,33,61,.88); color: #fff; border-radius: 20px; padding: 18px 26px; max-width: 1440px; }
+.sb em { font-style: normal; flex: none; font: 800 18px var(--ui); letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 10px; margin-top: 4px; }
+.sb span { font: 600 32px/1.35 var(--ui); text-wrap: balance; }
+#title { inset: 0; display: grid; place-items: center; background: var(--navy); color: #fff; }
+#title div { text-align: center; }
+#title small { display: block; font: 700 24px var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--mint); }
+#title b { display: block; font: 700 120px var(--hand); margin-top: 6px; }
+.spark { font: 800 60px var(--ui); color: var(--mustard); }
+</style>
+
+<div class="wrap">
+<div class="frame" id="frame" aria-label="Film animé : l'histoire de Thomas et Reprivance">
+<div id="stage">
+
+  <!-- ===== appartement de Thomas ===== -->
+  <div class="a" id="flat">
+    <svg class="a" style="left:-400px;top:0" width="3200" height="1500" viewBox="-400 0 3200 1500" aria-hidden="true">
+      <rect x="-400" width="3200" height="1500" fill="#e9eef4"/>
+      <rect x="-400" y="820" width="3200" height="680" fill="#c9b49a"/>
+      <rect x="-400" y="808" width="3200" height="14" fill="#b39d82"/>
+      <!-- grande fenêtre sur la ville -->
+      <rect x="1180" y="140" width="560" height="470" rx="10" fill="#f8fafc"/>
+      <rect x="1196" y="156" width="528" height="438" fill="url(#dusk)"/>
+      <g fill="#9fb3c8"><rect x="1210" y="420" width="70" height="174"/><rect x="1290" y="360" width="56" height="234"/><rect x="1356" y="450" width="80" height="144"/><rect x="1446" y="320" width="60" height="274"/><rect x="1516" y="400" width="90" height="194"/><rect x="1616" y="440" width="54" height="154"/><rect x="1676" y="380" width="44" height="214"/></g>
+      <g fill="#fde68a" opacity=".9"><rect x="1300" y="380" width="10" height="12"/><rect x="1320" y="410" width="10" height="12"/><rect x="1456" y="350" width="10" height="12"/><rect x="1476" y="390" width="10" height="12"/><rect x="1530" y="430" width="10" height="12"/><rect x="1690" y="410" width="10" height="12"/></g>
+      <rect x="1452" y="156" width="16" height="438" fill="#f8fafc"/>
+      <rect x="1160" y="604" width="600" height="20" rx="6" fill="#dfe6ee"/>
+      <!-- étagère avec fusée -->
+      <rect x="250" y="470" width="300" height="14" rx="4" fill="#b08968"/>
+      <rect x="270" y="410" width="26" height="60" rx="3" fill="#42d5bb"/><rect x="300" y="420" width="22" height="50" rx="3" fill="#e0a43a"/><rect x="326" y="404" width="28" height="66" rx="3" fill="#142d42"/>
+      <g transform="translate(470 396)"><path d="M0 -40 Q16 -20 14 20 L-14 20 Q-16 -20 0 -40 Z" fill="#ef4444"/><circle cx="0" cy="-6" r="7" fill="#dbe7f3"/><path d="M-14 8 L-26 26 L-14 20 Z M14 8 L26 26 L14 20 Z" fill="#b91c1c"/></g>
+      <!-- plante -->
+      <path d="M1780 820 L1800 710 L1880 710 L1900 820 Z" fill="#475569"/>
+      <ellipse cx="1840" cy="640" rx="34" ry="80" fill="#4f8a5b" transform="rotate(-20 1840 640)"/><ellipse cx="1840" cy="630" rx="30" ry="84" fill="#6fb07a" transform="rotate(16 1840 630)"/>
+      <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7dcf2"/><stop offset="1" stop-color="#f3e6d8"/></linearGradient></defs>
+    </svg>
+    <div class="a" id="poster"><div><b>Rêver grand</b><small>Et passer à l'action</small></div></div>
+
+    <div class="a" id="thomasO"></div>
+
+    <!-- bureau et ordinateur -->
+    <svg class="a" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+      <g id="lap"><rect x="830" y="500" width="250" height="148" rx="12" fill="#cbd5e1"/><circle cx="955" cy="574" r="18" fill="#e2e8f0"/><g transform="translate(1030 530) rotate(18)"><rect x="-22" y="-12" width="44" height="24" rx="12" fill="#42d5bb"/><text x="0" y="5" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="12" fill="#142d42">GO!</text></g><rect x="810" y="644" width="290" height="10" rx="4" fill="#94a3b8"/></g>
+      <g id="deskMug" opacity="0"><rect x="700" y="608" width="44" height="40" rx="6" fill="#fff"/><path d="M744 616 Q762 624 744 640" fill="none" stroke="#fff" stroke-width="7"/></g>
+      <rect x="420" y="648" width="840" height="28" rx="8" fill="#d6b48a"/>
+      <rect x="444" y="676" width="792" height="144" fill="#f6f3ee"/>
+      <rect x="444" y="676" width="792" height="8" fill="#e7e1d7"/>
+    </svg>
+
+    <div class="a" id="lucasO" style="left:1260px;top:70px;width:300px;height:760px"></div>
+    <div class="a" id="dim"></div>
+    <div class="a" id="tabs"></div>
+    <div class="a" id="counter">1 onglet ouvert</div>
+  </div>
+
+  <!-- ===== chez Marc ===== -->
+  <div class="a" id="marcScene">
+    <svg class="a" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+      <rect y="820" width="1920" height="260" fill="#d9c7ad"/><rect y="808" width="1920" height="14" fill="#c8b293"/>
+      <rect x="200" y="160" width="380" height="400" rx="10" fill="#7a5232"/><rect x="216" y="176" width="348" height="368" fill="#cfe2f3"/><path d="M216 470 Q300 430 380 460 T564 450 L564 544 L216 544 Z" fill="#a8c5a0"/>
+      <rect x="382" y="176" width="16" height="368" fill="#7a5232"/><rect x="216" y="352" width="348" height="16" fill="#7a5232"/>
+    </svg>
+    <div class="a" id="mPoster"><div><small>Entreprise familiale</small><b>depuis</b><i>1998</i></div></div>
+    <div class="a" id="marcO" style="left:740px;top:300px;width:375px;height:372px;overflow:hidden"></div>
+    <svg class="a" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+      <rect x="560" y="636" width="820" height="34" rx="8" fill="#a47148"/><rect x="590" y="670" width="760" height="150" fill="#8b5e3c"/>
+      <rect x="620" y="690" width="320" height="110" rx="8" fill="#9c6a45"/><rect x="1000" y="690" width="320" height="110" rx="8" fill="#9c6a45"/>
+      <rect x="1140" y="456" width="190" height="136" rx="10" fill="#334155"/><rect x="1222" y="590" width="24" height="46" fill="#475569"/>
+    </svg>
+    <div class="a" id="mCap" style="left:0;right:0;top:70px;text-align:center;font:800 44px var(--ui);color:#7a5232">Transmettre le travail d'une vie</div>
+  </div>
+
+  <!-- ===== interface Reprivance ===== -->
+  <div class="a" id="ui">
+    <div class="a win">
+      <div class="bar"><div class="logo"><span class="lg"></span>REPRIVANCE</div><div class="nav"><span id="nav1" class="on">Rechercher</span><span id="nav2">Comparer</span><span id="nav3">Analyser</span></div><div class="me"></div></div>
+      <div class="pane" id="pSearch">
+        <div class="a crit">
+          <div class="h1">Mon projet de reprise</div>
+          <div id="cr1"><div class="fl">Budget</div><div class="rng"><i id="rngBar"></i></div><div class="rngv"><span>300 k€</span><span>1,5 M€</span></div></div>
+          <div id="cr2"><div class="fl">Secteur d'activité</div><div class="fv"><span class="chip">Commerce</span><span class="chip" id="sec">Artisanat</span><span class="chip">Services</span><span class="chip">Industrie</span></div></div>
+          <div id="cr3"><div class="fl">Région</div><div class="fv"><span class="chip" id="zon">Auvergne-Rhône-Alpes</span><span class="chip">Bretagne</span></div></div>
+        </div>
+        <div class="a res" id="res">
+          <div class="h1" style="font-size:28px">Entreprises compatibles avec votre projet</div>
+          <div class="rr r" id="r0"><div class="ph" style="background:linear-gradient(135deg,#f6d6a8,#e0a43a)"></div><div><b>Menuiserie · Haute-Savoie</b><small>18 salariés · fabrication et pose sur mesure</small></div><span class="match">94 %</span></div>
+          <div class="rr r" id="r1"><div class="ph" style="background:linear-gradient(135deg,#cfe3f7,#7aa7d6)"></div><div><b>Imprimerie · Isère</b><small>24 salariés · impression offset et numérique</small></div><span class="match">88 %</span></div>
+          <div class="rr r" id="r2"><span class="opp" id="opp">Vous n'y aviez pas pensé</span><div class="ph" style="background:linear-gradient(135deg,#d3efe9,#2a9d8f)"></div><div><b>Fromagerie artisanale · Savoie</b><small>11 salariés · affinage et vente directe</small></div><span class="match">83 %</span></div>
+          <div class="rr r" id="r3"><div class="ph" style="background:linear-gradient(135deg,#f5d5cc,#d97757)"></div><div><b>Ébénisterie · Rhône</b><small>7 salariés · mobilier haut de gamme</small></div><span class="match">76 %</span></div>
+        </div>
+        <div class="a fict">Exemples fictifs</div>
+      </div>
+      <div class="pane" id="pFiche">
+        <div class="a fiche">
+          <div class="fh fi"><div class="ph"></div><div><b>Menuiserie · Haute-Savoie</b><small>Entreprise familiale depuis 1998 · 18 salariés</small></div><span class="match" style="margin-left:auto">94 % compatible</span></div>
+          <div class="pn fi"><h4>Chiffre d'affaires</h4><div class="big" id="caV">0 M€</div><div class="bars3"><div style="height:72%"></div><div style="height:84%"></div><div style="height:100%"></div></div><div class="yrs"><span>2023</span><span>2024</span><span>2025</span></div></div>
+          <div class="pn fi"><h4>Rentabilité</h4><svg width="150" height="150" viewBox="0 0 120 120" style="justify-self:center"><circle cx="60" cy="60" r="46" fill="none" stroke="#e2e8f0" stroke-width="16"/><circle id="donut" cx="60" cy="60" r="46" fill="none" stroke="#42d5bb" stroke-width="16" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 60 60)"/><text id="donutT" x="60" y="68" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="24" fill="#142d42">0 %</text></svg><p style="text-align:center">Marge d'EBE</p></div>
+          <div class="pn fi"><h4>Valeur estimée</h4><div class="big">1,1 – 1,4 M€</div><div class="gauge"><i id="gauge"></i></div><p>Estimation indicative, à affiner avec un expert</p></div>
+          <div class="sim fi" id="sim"><div><small>Prix estimé</small><b>1,25 M€</b></div><div><small>Apport</small><b>300 k€</b></div><div><small>Prêt (7 ans, 4 %)</small><b>950 k€</b></div><div><small>Mensualité</small><b>≈ 13 000 €</b></div><span class="ok">Prêt à rencontrer ma banque</span></div>
+        </div>
+        <div class="a fict">Exemples fictifs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== fin ===== -->
+  <div class="a" id="split">
+    <div class="a half" id="hL" style="left:0;background:#f4ecdf"><h3>Marc<small>veut transmettre</small></h3><div class="a" id="sMarc" style="left:250px;top:340px;width:400px;height:627px"></div></div>
+    <div class="a half" id="hR" style="left:960px;background:#e3edf7"><h3>Thomas<small>veut reprendre</small></h3><div class="a" id="sThomas" style="left:310px;top:340px;width:400px;height:627px"></div></div>
+    <div class="a" id="centerMark"><span class="lgb"></span></div>
+  </div>
+  <div class="a" id="end">
+    <div class="a" id="endLogo"><span class="lgb"></span><b>REPRIVANCE</b></div>
+    <div class="a" id="endWords"><span>Trouver.</span><span>Analyser.</span><span>Acquérir.</span></div>
+    <div class="a" id="endTag">La reprise d'entreprise, à portée de décision.</div>
+  </div>
+
+  <div class="a av" id="avT" style="left:40px;top:900px"></div>
+  <div class="a av" id="avL" style="left:1748px;top:900px"></div>
+  <div class="a spark" id="spark" style="left:150px;top:850px">✦</div>
+  <div class="a" id="subs"><div class="sb"><em id="who">Thomas</em><span id="line"></span></div></div>
+  <div class="a" id="title"><div><small>Une histoire de reprise</small><b>L'histoire de Thomas</b></div></div>
+</div>
+</div>
+<div class="controls" id="controls">
+  <button class="btn" id="play" type="button">Lecture</button>
+  <input id="scrub" type="range" min="0" max="120" step="0.01" value="0" aria-label="Position dans le film">
+  <span id="time">00:00</span>
+</div>
+<p class="note">Aperçu muet de l'animation. La version avec les voix est le fichier MP4.</p>
+</div>
+
+<script src="timeline.js"></script>
+<script>
+const TL = window.TL, DUR = TL.dur, LN = TL.lines;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c = 1.7; return x <= 0 ? 0 : 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+function set(el, o = 1, x = 0, y = 0, s = 1, extra = '') { el.style.opacity = o; el.style.transform = `translate(${x}px,${y}px) scale(${s})${extra}`; }
+const S = n => TL.scenes.find(s => s.n === n);
+
+/* ---------- logo Reprivance ---------- */
+const MARK = (fg = '#ffffff') => `<path d="M0 6 Q0 0 6 0 H150 A80 80 0 0 1 150 160 H88 V128 H150 A48 48 0 0 0 150 32 H34 V245 H0 Z" fill="${fg}"/><g fill="none" stroke="#42d5bb" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M93 250 L262 78"/><path d="M175 74 H265 V165"/></g>`;
+const LOGO = `<svg viewBox="-30 -30 340 340"><rect x="-30" y="-30" width="340" height="340" rx="80" fill="#142d42"/>${MARK()}</svg>`;
+const LOGO_BARE = `<svg viewBox="-12 -12 300 290">${MARK()}</svg>`;
+document.querySelectorAll('.lg').forEach(e => e.innerHTML = LOGO);
+document.querySelectorAll('.lgb').forEach(e => e.innerHTML = LOGO_BARE);
+
+/* ---------- personnages ---------- */
+const MOUTH = { smile: 'M134 190 Q150 204 166 190', neutral: 'M137 193 Q150 196 163 193', frown: 'M137 198 Q150 189 163 198', small: 'M141 194 Q150 197 159 194' };
+const BROWS = { neutral: ['M114 128 L140 126', 'M160 126 L186 128'], worried: ['M114 132 L140 122', 'M160 122 L186 132'], happy: ['M114 126 Q127 120 140 124', 'M160 124 Q173 120 186 126'] };
+function hairSVG(o) {
+  if (o.hairStyle === 'grey') return [``, `<path d="M90 156 Q84 110 104 92 Q100 120 108 140 Z" fill="${o.hair}"/><path d="M210 156 Q216 110 196 92 Q200 120 192 140 Z" fill="${o.hair}"/><path d="M104 96 Q150 64 196 96 Q176 84 150 84 Q124 84 104 96 Z" fill="${o.hair}"/>`];
+  if (o.hairStyle === 'quiff') return [``, `<path d="M88 146 Q84 84 150 74 Q206 70 214 130 L212 146 Q202 108 166 102 Q140 110 112 104 Q94 116 88 146 Z" fill="${o.hair}"/><path d="M112 92 Q140 40 200 64 Q206 84 196 96 Q170 76 150 84 Q128 90 112 92 Z" fill="${o.hair}"/>`];
+  if (o.hairStyle === 'curly') return [``, [[100, 112, 24], [122, 88, 26], [150, 78, 28], [178, 88, 26], [200, 112, 24], [92, 138, 16], [208, 138, 16], [136, 92, 22], [164, 92, 22]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${o.hair}"/>`).join('')];
+  return [``, ``];
+}
+function charSVG(o) {
+  const id = o.id, sk = o.skin;
+  const legs = o.full ? `<path d="M74 470 L226 470 L220 728 L162 728 L150 540 L138 728 L80 728 Z" fill="${o.pants}"/><ellipse cx="108" cy="736" rx="40" ry="14" fill="#1f2937"/><ellipse cx="192" cy="736" rx="40" ry="14" fill="#1f2937"/>` : '';
+  const down = `<g id="${id}-aD"><path d="M66 300 Q48 390 70 466" fill="none" stroke="${o.suit}" stroke-width="40" stroke-linecap="round"/><path d="M234 300 Q252 390 230 466" fill="none" stroke="${o.suit}" stroke-width="40" stroke-linecap="round"/><circle cx="70" cy="470" r="17" fill="${sk}"/><circle cx="230" cy="470" r="17" fill="${sk}"/></g>`;
+  let prop = '';
+  if (o.prop === 'mug') prop = `<g id="${id}-pr"><path d="M66 300 Q30 300 70 250" fill="none" stroke="${o.suit}" stroke-width="40" stroke-linecap="round"/><g id="${id}-mug"><rect x="44" y="196" width="50" height="52" rx="8" fill="#ffffff"/><path d="M44 206 Q24 216 44 236" fill="none" stroke="#ffffff" stroke-width="8"/><rect x="44" y="208" width="50" height="10" fill="#42d5bb"/><path id="${id}-steam" d="M58 188 Q52 174 60 162 M78 188 Q72 172 82 158" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/></g><circle cx="72" cy="244" r="18" fill="${sk}"/></g>`;
+  if (o.prop === 'laptop') prop = `<g id="${id}-pr"><path d="M72 300 Q52 392 110 420" fill="none" stroke="${o.suit}" stroke-width="40" stroke-linecap="round"/><path d="M228 300 Q248 392 190 420" fill="none" stroke="${o.suit}" stroke-width="40" stroke-linecap="round"/>
+      <rect x="62" y="300" width="176" height="116" rx="10" fill="#1f2937"/><rect x="70" y="308" width="160" height="100" rx="5" fill="#f7f8fb"/><g transform="translate(136 330) scale(.2)">${MARK('#142d42')}</g><rect x="50" y="416" width="200" height="14" rx="5" fill="#94a3b8"/>
+      <circle cx="104" cy="424" r="17" fill="${sk}"/><circle cx="196" cy="424" r="17" fill="${sk}"/></g>`;
+  if (o.prop === 'tablet') prop = '';
+  const shirt = o.tie ? `<path d="M118 240 L150 300 L182 240 Z" fill="${o.shirt}"/><path d="M144 252 L156 252 L160 330 L150 344 L140 330 Z" fill="${o.tie}"/>` : `<path d="M120 240 Q150 272 180 240" fill="${o.shirt}"/>`;
+  const [hb, hf] = hairSVG(o);
+  const glasses = o.glasses ? `<g fill="none" stroke="#334155" stroke-width="4"><rect x="110" y="136" width="34" height="28" rx="9"/><rect x="156" y="136" width="34" height="28" rx="9"/><path d="M144 148 L156 148"/></g>` : '';
+  const beard = o.beard ? `<path d="M96 158 Q98 226 150 230 Q202 226 204 158 Q198 200 150 204 Q102 200 96 158 Z" fill="${o.beard}"/>` : '';
+  return `<svg viewBox="0 0 300 ${o.full ? 760 : 470}" width="100%" height="100%" overflow="visible"><g id="${id}-body">
+    ${hb}${legs}
+    <path d="M58 310 Q58 252 112 240 L188 240 Q242 252 242 310 L250 472 L50 472 Z" fill="${o.suit}"/>
+    ${shirt}
+    <rect x="130" y="200" width="40" height="46" rx="12" fill="${sk}"/>
+    ${down}${prop}
+    <g id="${id}-head">
+      <ellipse cx="92" cy="152" rx="12" ry="16" fill="${sk}"/><ellipse cx="208" cy="152" rx="12" ry="16" fill="${sk}"/>
+      <ellipse cx="150" cy="146" rx="58" ry="68" fill="${sk}"/>${beard}
+      ${hf}
+      <ellipse id="${id}-eL" cx="128" cy="150" rx="6" ry="7" fill="#1f2937"/><ellipse id="${id}-eR" cx="172" cy="150" rx="6" ry="7" fill="#1f2937"/>
+      ${glasses}
+      <path id="${id}-bL" d="" fill="none" stroke="${o.brow}" stroke-width="5" stroke-linecap="round"/><path id="${id}-bR" d="" fill="none" stroke="${o.brow}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M150 156 Q157 172 146 176" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="116" cy="178" rx="11" ry="7" fill="#f2a7a0" opacity=".3"/><ellipse cx="184" cy="178" rx="11" ry="7" fill="#f2a7a0" opacity=".3"/>
+      <path id="${id}-m" d="" fill="none" stroke="#7a2e2e" stroke-width="4" stroke-linecap="round"/>
+      <path id="${id}-sweat" d="M214 112 Q222 128 214 134 Q206 128 214 112 Z" fill="#7cc4f0" opacity="0"/>
+    </g></g></svg>`;
+}
+const THOMAS = { hairStyle: 'quiff', hair: '#6b4423', brow: '#5a3a1e', skin: '#f1c9a5', suit: '#e0a43a', shirt: '#ffffff' };
+const LUCAS = { hairStyle: 'curly', hair: '#1f1611', brow: '#1f1611', skin: '#8d5b3e', suit: '#3a7d5c', shirt: '#e5e7eb', pants: '#334155', beard: '#2a1d16' };
+const MARC = { glasses: true, hairStyle: 'grey', hair: '#c9ccd1', brow: '#9ca3af', skin: '#f0c4a0', suit: '#24375e', shirt: '#dfe9f5', tie: '#9b2c2c' };
+function mount(el, id, base, extra = {}) { el.innerHTML = charSVG({ ...base, ...extra, id }); }
+mount($('thomasO'), 'to', THOMAS, { prop: 'mug' });
+mount($('lucasO'), 'lo', LUCAS, { full: true, prop: 'laptop' });
+mount($('marcO'), 'mo', MARC);
+mount($('avT'), 'at', THOMAS); mount($('avL'), 'al', LUCAS);
+mount($('sMarc'), 'sm', MARC); mount($('sThomas'), 'st', THOMAS);
+['avT', 'avL'].forEach(id => $(id).querySelector('svg').setAttribute('viewBox', '60 60 180 180'));
+['at', 'al', 'sm', 'st', 'mo'].forEach(id => { const g = $(id + '-pr'); if (g) g.style.display = 'none'; });
+
+function face(id, { talk = 0, mood = 'neutral', t = 0, bob = true, tilt = 0 }) {
+  const m = $(id + '-m');
+  if (talk > .04) { const o = clamp(talk); m.setAttribute('d', `M136 191 Q150 ${189 - o * 2} 164 191 Q150 ${196 + o * 18} 136 191 Z`); m.setAttribute('fill', '#7a2e2e'); }
+  else { m.setAttribute('d', MOUTH[mood === 'worried' ? 'frown' : mood === 'happy' ? 'smile' : mood === 'pensive' ? 'small' : 'neutral']); m.setAttribute('fill', 'none'); }
+  const b = BROWS[mood === 'pensive' ? 'worried' : mood] || BROWS.neutral;
+  $(id + '-bL').setAttribute('d', b[0]); $(id + '-bR').setAttribute('d', b[1]);
+  const ph = (t + id.charCodeAt(0) * .37) % 3.7, bl = ph < .14 ? .15 : 1;
+  $(id + '-eL').setAttribute('ry', 7 * bl); $(id + '-eR').setAttribute('ry', 7 * bl);
+  $(id + '-head').setAttribute('transform', `rotate(${tilt + (talk > .04 ? Math.sin(t * 7) * 1.5 : 0)} 150 200)`);
+  if (bob) $(id + '-body').setAttribute('transform', `translate(0 ${Math.sin(t * 1.6 + id.length) * 2})`);
+}
+
+/* ---------- voix ---------- */
+function speaking(t) {
+  for (const l of LN) if (t >= l.start && t < l.start + l.dur) { const k = Math.floor((t - l.start) * 30); return { who: l.who, amp: l.env[k] || 0, l }; }
+  return { who: null, amp: 0, l: null };
+}
+LN.forEach(l => {
+  const segs = l.text.split(/(?<=[.?!…])\s+/).filter(Boolean), tot = segs.reduce((a, s) => a + s.length, 0);
+  let acc = 0; l.segs = segs.map(s => { const a = acc / tot; acc += s.length; return { s, a, b: acc / tot }; });
+});
+const WHO = { thomas: ['Thomas', '#c27c0e'], lucas: ['Lucas', '#3a7d5c'], narr: ['Narrateur', '#64748b'] };
+
+/* ---------- onglets de la scène 2 ---------- */
+const TABS = [['Annonce : boulangerie à vendre', '420 000 €', 120, 120, -6], ['Bilan_2024_definitif_v3.pdf', 'Actif / Passif', 1350, 110, 5], ['Valorisation : méthode ???', '× 4,5 l’EBE ?', 80, 470, 4],
+  ['Simulateur de prêt', '1,2 M€ sur 7 ans', 1460, 430, -4], ['Garage à céder · Lyon', 'Prix : nous consulter', 380, 60, 3], ['Forum : comment reprendre une…', '237 réponses', 1080, 300, -3],
+  ['Annonce : imprimerie', '890 000 €', 160, 720, -5], ['EBE, EBITDA, BFR ?', 'Définitions', 1500, 690, 6], ['Bilan_2023.pdf', 'Compte de résultat', 960, 60, -7],
+  ['Annonce : fromagerie', 'Bientôt en vente', 600, 760, 4], ['Comparatif banques', 'Taux 3,9 % – 4,6 %', 1180, 780, -2], ['Onglet 37', '…', 330, 300, 8]];
+$('tabs').innerHTML = TABS.map(([h, b, x, y, r], k) => `<div class="a tab" id="tb${k}" style="left:${x}px;top:${y}px"><div class="tb"><i></i><i></i><i></i><span>${h}</span></div><div class="bd"><b>${b}</b><p style="width:90%"></p><p style="width:70%"></p></div></div>`).join('')
+  + [['1,2 M€', 690, 210], ['%', 1240, 610], ['?', 520, 600], ['× 4,5', 1000, 200], ['TRI ?', 300, 640]].map(([s, x, y], k) => `<span class="a num" id="nm${k}" style="left:${x}px;top:${y}px">${s}</span>`).join('');
+
+function render(t) {
+  const s1 = S(1), s2 = S(2), s3 = S(3), s4 = S(4), s5 = S(5), s6 = S(6);
+  const sp = speaking(t), talk = w => sp.who === w ? sp.amp : 0;
+
+  $('title').style.opacity = 1 - p(t, 1.8, 2.5);
+  $('title').firstElementChild.style.transform = `scale(${lerp(.92, 1, eo(p(t, 0, 1.4)))})`;
+
+  /* ----- appartement ----- */
+  const l13 = LN[13], seg2 = l13.start + l13.segs[1].a * l13.dur;     // « De l'autre… »
+  const uiIn = eio(p(t, s3.start + .6, s3.start + 1.8)), uiOut = eio(p(t, s5.start, s5.start + 1));
+  const inUI = Math.min(uiIn, 1 - uiOut);
+  const marcV = Math.min(p(t, l13.start - .2, l13.start + .5), 1 - p(t, seg2 - .4, seg2 + .3));
+  $('flat').style.opacity = t < s6.start + .5 ? 1 : 1 - p(t, s6.start, s6.start + .8);
+  $('flat').style.transform = `scale(${1 + .05 * eio(p(t, 0, s1.end)) - .05 * eio(p(t, s2.start, s2.start + 1.5)) + .06 * eio(p(t, seg2, s6.start))})`;
+  const tMood = t < LN[2].start ? 'happy' : t < s3.start ? 'worried' : t < s4.start ? 'neutral' : 'happy';
+  face('to', { talk: talk('thomas'), mood: tMood, t });
+  // café : à la main puis posé sur le bureau
+  const mugOn = t < s2.end;
+  $('to-pr').style.display = mugOn ? '' : 'none'; $('deskMug').setAttribute('opacity', mugOn ? 0 : 1);
+  const panic = p(t, s2.start + 1, s2.start + 3) * (1 - p(t, LN[4].start, LN[4].start + 1));
+  $('to-mug').setAttribute('transform', `translate(${Math.sin(t * 40) * 3 * panic} ${Math.cos(t * 37) * 2 * panic})`);
+  $('to-steam').setAttribute('transform', `translate(0 ${-((t * 12) % 10)})`); $('to-steam').setAttribute('opacity', .4 + .4 * Math.sin(t * 3));
+  $('to-sweat').setAttribute('opacity', panic * .9); $('to-sweat').setAttribute('transform', `translate(0 ${(t * 20) % 16})`);
+  // Lucas : bras le long du corps, puis il sort son ordinateur
+  const hold = t > LN[4].start + .3;
+  $('lo-aD').style.display = hold ? 'none' : ''; $('lo-pr').style.display = hold ? '' : 'none';
+  face('lo', { talk: talk('lucas'), mood: 'happy', t, tilt: hold ? 0 : -3 });
+  set($('lucasO'), 1, 0, 0);
+  // onglets
+  const tabsOut = p(t, LN[4].start, LN[4].start + .6);
+  TABS.forEach((tb, k) => {
+    const a = s2.start + .8 + k * .55, el = $('tb' + k);
+    // en scène 5, ils reviennent un instant puis disparaissent un à un
+    const back5 = t >= s5.start ? Math.min(p(t, s5.start + .6, s5.start + .9), 1 - p(t, s5.start + 1 + k * .12, s5.start + 1.3 + k * .12)) : 0;
+    const v = t < s5.start ? p(t, a, a + .25) * (1 - tabsOut * .75) : back5;
+    const poof = t >= s5.start ? p(t, s5.start + 1 + k * .12, s5.start + 1.3 + k * .12) : 0;
+    set(el, v, Math.sin(t * 2 + k) * 4, Math.cos(t * 1.7 + k) * 4 - poof * 60, lerp(.6, 1, back(p(t, a, a + .4))) * (1 - poof * .4), ` rotate(${tb[4]}deg)`);
+  });
+  [0, 1, 2, 3, 4].forEach(k => { const a = s2.start + 2 + k * .9; set($('nm' + k), (t < s3.start ? p(t, a, a + .3) * (1 - tabsOut) : 0) * .8, 0, Math.sin(t * 1.5 + k) * 10, 1, ` rotate(${Math.sin(t + k) * 12}deg)`); });
+  const nTabs = t < s2.start + .8 ? 1 : Math.min(47, Math.floor(1 + (t - s2.start - .8) * 7));
+  $('counter').textContent = nTabs + (nTabs > 1 ? ' onglets ouverts' : ' onglet ouvert');
+  set($('counter'), Math.min(p(t, s2.start + .8, s2.start + 1.1), 1 - tabsOut), 0, 0, 1 + .06 * Math.sin(t * 12) * panic);
+  $('dim').style.opacity = .8 * Math.min(p(t, s2.start + .5, s2.start + 1.5), 1 - p(t, LN[4].start, LN[4].start + .8));
+  // retour en scène 5 : Thomas regarde son écran, apaisé
+  $('flat').style.visibility = inUI > .999 ? 'hidden' : 'visible';
+
+  /* ----- interface ----- */
+  const ui = $('ui');
+  ui.style.opacity = Math.min(p(t, s3.start + .5, s3.start + 1.2), 1 - p(t, s5.start + .2, s5.start + .9));
+  // zoom depuis l'ordinateur de Lucas (≈ 1410,430)
+  const z = Math.min(uiIn, 1 - uiOut);
+  ui.style.transform = `translate(${lerp(1330, 0, z)}px, ${lerp(370, 0, z)}px) scale(${lerp(.09, 1, z)})`;
+  const ps = $('pSearch'), pf = $('pFiche');
+  ps.style.opacity = 1 - p(t, s4.start, s4.start + .6); pf.style.opacity = p(t, s4.start, s4.start + .6);
+  ['nav1', 'nav2', 'nav3'].forEach((id, k) => $(id).classList.toggle('on', t < LN[8].start ? k === 0 : t < s4.start ? k === 1 : k === 2));
+  const e6 = LN[6].start;
+  ['cr1', 'cr2', 'cr3'].forEach((id, k) => set($(id), p(t, e6 + 3.2 + k * 1, e6 + 3.6 + k * 1)));
+  $('rngBar').style.left = '10%'; $('rngBar').style.width = lerp(0, 50, eo(p(t, e6 + 3.4, e6 + 4.4))) + '%';
+  $('sec').classList.toggle('on', t > e6 + 4.8); $('zon').classList.toggle('on', t > e6 + 5.8);
+  const e8 = LN[8].start;
+  $('res').style.opacity = p(t, LN[7].start, LN[7].start + .5);
+  document.querySelectorAll('#res .r').forEach((el, k) => { const a = LN[7].start + .2 + k * .25; set(el, p(t, a, a + .3), lerp(40, 0, eo(p(t, a, a + .5)))); });
+  $('r0').classList.toggle('cmp', t > e8 + .6 && t < s4.start); $('r1').classList.toggle('cmp', t > e8 + .6 && t < s4.start);
+  set($('opp'), p(t, e8 + 3.4, e8 + 3.8), 0, 0, lerp(.6, 1, back(p(t, e8 + 3.4, e8 + 4))));
+  // fiche entreprise
+  const e9 = LN[9].start;
+  document.querySelectorAll('#pFiche .fi').forEach((el, k) => {
+    const at = k === 0 ? s4.start + .4 : k === 4 ? LN[10].start + 1.8 : e9 + [0, .6, 1.8, 3.2][k];
+    set(el, p(t, at, at + .4), 0, lerp(24, 0, eo(p(t, at, at + .6))));
+  });
+  document.querySelectorAll('.bars3 div').forEach((el, k) => el.style.transform = `scaleY(${eo(p(t, e9 + 1 + k * .2, e9 + 1.8 + k * .2))})`);
+  $('caV').textContent = (2.1 * eo(p(t, e9 + .8, e9 + 2))).toFixed(1).replace('.', ',') + ' M€';
+  const dn = eo(p(t, e9 + 2, e9 + 3.2));
+  $('donut').style.strokeDashoffset = 289 - 289 * .14 * dn; $('donutT').textContent = Math.round(14 * dn) + ' %';
+  $('gauge').style.left = '35%'; $('gauge').style.width = lerp(0, 25, eo(p(t, e9 + 3.4, e9 + 4.4))) + '%';
+
+  /* ----- chez Marc (transition) ----- */
+  const mw = marcV;
+  $('marcScene').style.opacity = mw > 0 ? 1 : 0;
+  $('marcScene').style.clipPath = `inset(0 0 0 ${(1 - eio(p(t, l13.start - .2, l13.start + .6))) * 100}%)`;
+  if (t > seg2 - .4) $('marcScene').style.clipPath = `inset(0 ${eio(p(t, seg2 - .4, seg2 + .3)) * 100}% 0 0)`;
+  face('mo', { mood: 'pensive', t, tilt: -5 });
+  set($('mCap'), p(t, l13.start + .4, l13.start + 1), 0, lerp(-20, 0, eo(p(t, l13.start + .4, l13.start + 1.1))));
+
+  /* ----- fin ----- */
+  const spV = Math.min(p(t, s6.start, s6.start + .8), 1 - p(t, LN[14].start + LN[14].dur + .6, LN[14].start + LN[14].dur + 1.2));
+  $('split').style.opacity = spV;
+  set($('hL'), 1, lerp(-300, 0, eo(p(t, s6.start, s6.start + 1))));
+  set($('hR'), 1, lerp(300, 0, eo(p(t, s6.start, s6.start + 1))));
+  face('sm', { mood: 'happy', t }); face('st', { mood: 'happy', t });
+  set($('centerMark'), p(t, s6.start + .8, s6.start + 1.1), 0, 0, lerp(.5, 1, back(p(t, s6.start + .8, s6.start + 1.5))));
+  const eT = LN[14].start + LN[14].dur + .6;
+  $('end').style.opacity = p(t, eT, eT + .7);
+  set($('endLogo'), 1, 0, 0, lerp(.85, 1, back(p(t, eT + .2, eT + 1.1))));
+  [...$('endWords').children].forEach((el, k) => { const a = eT + 1.2 + k * .5; set(el, p(t, a, a + .3), 0, lerp(24, 0, eo(p(t, a, a + .5)))); });
+  set($('endTag'), p(t, eT + 3, eT + 3.6), 0, lerp(16, 0, eo(p(t, eT + 3, eT + 3.8))));
+
+  /* ----- portraits et sous-titres ----- */
+  const avV = inUI > .9 ? 1 : 0;
+  [['avT', 'at', 'thomas'], ['avL', 'al', 'lucas']].forEach(([el, id, who]) => {
+    const k = sp.who === who ? 1 : 0;
+    $(el).style.opacity = avV; $(el).style.transform = `scale(${1 + k * .06})`;
+    $(el).style.boxShadow = `0 0 0 6px ${k ? WHO[who][1] : '#fff'}, 0 12px 30px rgba(20,33,61,.2)`;
+    face(id, { talk: talk(who), mood: 'happy', t, bob: false });
+  });
+  const l11 = LN[11];
+  set($('spark'), avV * Math.min(p(t, l11.start, l11.start + .3), 1 - p(t, l11.start + l11.dur, l11.start + l11.dur + .4)), 0, Math.sin(t * 6) * 6, 1 + .2 * Math.sin(t * 8), ` rotate(${t * 90}deg)`);
+  const sub = $('subs');
+  if (sp.l) {
+    const r = (t - sp.l.start) / sp.l.dur, seg = sp.l.segs.find(s => r >= s.a && r < s.b) || sp.l.segs[sp.l.segs.length - 1];
+    $('line').textContent = seg.s; $('who').textContent = WHO[sp.who][0]; $('who').style.background = WHO[sp.who][1];
+    sub.style.opacity = 1;
+  } else sub.style.opacity = 0;
+}
+
+const frame = $('frame'), stage = $('stage');
+function fit() { stage.style.transform = `scale(${frame.clientWidth / 1920})`; }
+new ResizeObserver(fit).observe(frame); fit();
+$('scrub').max = DUR;
+let t = 0, playing = false, last = null, raf;
+const fmt = s => { s = Math.floor(s); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+function draw() { render(t); $('scrub').value = t; $('time').textContent = fmt(t) + ' / ' + fmt(DUR); $('play').textContent = playing ? 'Pause' : 'Lecture'; }
+function tick(now) { if (playing) { if (last != null) t += (now - last) / 1000; if (t >= DUR) { t = DUR; playing = false; } } last = now; draw(); raf = requestAnimationFrame(tick); }
+$('play').onclick = () => { if (t >= DUR) t = 0; playing = !playing; last = null; };
+$('scrub').oninput = e => { t = +e.target.value; draw(); };
+draw(); raf = requestAnimationFrame(tick);
+window.__seek = s => { playing = false; t = s; render(s); };
+window.__native = () => { cancelAnimationFrame(raf); document.body.style.padding = '0'; $('controls').hidden = true; document.querySelector('.note').hidden = true; frame.style.borderRadius = '0'; frame.style.width = '1920px'; document.querySelector('.wrap').style.maxWidth = 'none'; fit(); };
+</script>

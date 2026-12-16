@@ -1,0 +1,17 @@
+[
+ {"scene":1,"who":"thomas","text":"J’ai toujours rêvé de devenir entrepreneur. Mais plutôt que de créer une entreprise de zéro, j’aimerais en reprendre une qui existe déjà."},
+ {"scene":1,"who":"lucas","text":"Super idée ! Tu as déjà trouvé une entreprise ?"},
+ {"scene":1,"who":"thomas","text":"Justement… je ne sais même pas par où commencer."},
+ {"scene":2,"who":"thomas","text":"Entre les annonces, les bilans, les valorisations et les financements… je suis complètement perdu ! Comment savoir quelle entreprise correspond à mon budget ?"},
+ {"scene":2,"who":"lucas","text":"Attends, tu connais REPRIVANCE ?","tts":"Attends, tu connais Reprivance ?"},
+ {"scene":2,"who":"thomas","text":"Non, c’est quoi ?"},
+ {"scene":3,"who":"lucas","text":"C’est une plateforme qui t’aide à trouver des entreprises correspondant à ton projet. Tu renseignes ton budget, ton secteur d’activité et ta région."},
+ {"scene":3,"who":"thomas","text":"Et après ?"},
+ {"scene":3,"who":"lucas","text":"Tu peux comparer les entreprises, consulter leurs données financières et découvrir des opportunités auxquelles tu n’aurais jamais pensé."},
+ {"scene":4,"who":"thomas","text":"Je peux même voir son chiffre d’affaires, sa rentabilité et une estimation de sa valeur ?"},
+ {"scene":4,"who":"lucas","text":"Exactement ! Tu peux aussi simuler le financement de ton acquisition pour mieux préparer ton projet avant de rencontrer une banque ou un expert."},
+ {"scene":4,"who":"thomas","text":"Enfin des chiffres que je comprends !"},
+ {"scene":5,"who":"thomas","text":"Maintenant, je sais quelles entreprises étudier et comment avancer dans mon projet."},
+ {"scene":5,"who":"narr","text":"D’un côté, des entrepreneurs souhaitent transmettre le travail de toute une vie. De l’autre, de futurs entrepreneurs cherchent une nouvelle aventure."},
+ {"scene":6,"who":"narr","text":"Deux ambitions. Une nouvelle histoire à construire."}
+]
